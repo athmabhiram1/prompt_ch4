@@ -4,11 +4,11 @@
   "description": "Smart Stadium AI Assistant — FIFA World Cup 2026 Challenge 4",
   "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:api": "node tests/api-runner.js"
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "test": "vitest run --config vitest.config.js",
+    "test:watch": "vitest --config vitest.config.js",
+    "test:api": "node backend/tests/api-runner.js"
   },
   "keywords": [],
   "author": "",
