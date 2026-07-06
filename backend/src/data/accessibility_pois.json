@@ -1,0 +1,46 @@
+{
+  "pointsOfInterest": [
+    {
+      "id": "wr-001",
+      "category": "wheelchair_route",
+      "location": "Main Entrance",
+      "description": "Wheelchair-accessible ramp at the south side of the main entrance. Elevator access to all levels.",
+      "details": "Elevators available at Gates A, B, and D. Ramps at all major entrances."
+    },
+    {
+      "id": "wr-002",
+      "category": "wheelchair_route",
+      "location": "Section 101",
+      "description": "Wheelchair seating area with companion seats. Accessible via elevator from Gate A.",
+      "details": "10 wheelchair spaces with companion seating available."
+    },
+    {
+      "id": "sz-001",
+      "category": "sensory_zone",
+      "location": "Level 1 North",
+      "description": "Quiet sensory-friendly zone with reduced noise, dimmed lighting, and comfortable seating.",
+      "details": "Open 2 hours before match until 30 min after. Earplugs and fidget tools available."
+    },
+    {
+      "id": "sz-002",
+      "category": "sensory_zone",
+      "location": "Level 3 East",
+      "description": "Family-friendly sensory room with activities for children with sensory sensitivities.",
+      "details": "Staffed by trained volunteers. Noise-cancelling headphones provided."
+    },
+    {
+      "id": "as-001",
+      "category": "assistive_service",
+      "location": "Main Concourse",
+      "description": "Assistive technology rental: hearing loop receivers, magnifiers, and captioning devices.",
+      "details": "Free rental with ID deposit. Available at all guest service booths."
+    },
+    {
+      "id": "as-002",
+      "category": "assistive_service",
+      "location": "Gate B Entrance",
+      "description": "Guide dog relief area with artificial turf and waste disposal.",
+      "details": "Located 20m to the right of Gate B entrance. Clearly marked."
+    }
+  ]
+}

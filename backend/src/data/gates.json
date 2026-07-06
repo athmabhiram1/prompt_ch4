@@ -1,0 +1,7 @@
+[
+  { "id": "gate-a", "name": "Gate A", "zone": "A", "open": true, "entryType": "general" },
+  { "id": "gate-b", "name": "Gate B", "zone": "B", "open": true, "entryType": "general" },
+  { "id": "gate-c", "name": "Gate C", "zone": "C", "open": true, "entryType": "vip" },
+  { "id": "gate-d", "name": "Gate D", "zone": "D", "open": true, "entryType": "general" },
+  { "id": "gate-e", "name": "Gate E", "zone": "A", "open": false, "entryType": "staff" }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "smart-stadium-ai-assistant",
+  "version": "1.0.0",
+  "description": "Smart Stadium AI Assistant — FIFA World Cup 2026 Challenge 4",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:api": "node tests/api-runner.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "pino": "^10.3.1",
+    "pino-http": "^11.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "eslint": "^10.6.0",
+    "prettier": "^3.9.4",
+    "supertest": "^7.2.2",
+    "vitest": "^4.1.10"
+  }
+}

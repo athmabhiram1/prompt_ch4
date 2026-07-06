@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-07-15T14:30:00Z",
+  "gates": [
+    { "id": "gate-a", "density": "high", "waitTime": "12 min", "peopleInQueue": 340 },
+    { "id": "gate-b", "density": "medium", "waitTime": "5 min", "peopleInQueue": 120 },
+    { "id": "gate-c", "density": "low", "waitTime": "1 min", "peopleInQueue": 15 },
+    { "id": "gate-d", "density": "high", "waitTime": "15 min", "peopleInQueue": 420 },
+    { "id": "gate-e", "density": "low", "waitTime": "0 min", "peopleInQueue": 0, "status": "closed" }
+  ],
+  "overallDensity": "high",
+  "totalAttendance": 62000
+}
