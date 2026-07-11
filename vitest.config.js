@@ -5,6 +5,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['backend/tests/**/*.test.js'],
+    setupFiles: ['./backend/tests/vitest.setup.js'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],

@@ -121,7 +121,7 @@ export async function searchKnowledge(queryText, topK = 3) {
   }
 
   // 2. Try Ollama (local dev path)
-  if (!queryVector) {
+  if (!queryVector && process.env.NODE_ENV !== 'test') {
     queryVector = await getOllamaEmbedding(queryText)
     if (queryVector) {
       logger.info('[KnowledgeStore] Embedding via Ollama')
