@@ -7,6 +7,8 @@ import { chatRouter } from './routes/chat.js'
 import { venuesRouter } from './routes/venues.js'
 import { gatesRouter } from './routes/gates.js'
 import { transportRouter } from './routes/transport.js'
+import { eventsRouter } from './routes/events.js'
+import { liveScoresRouter } from './routes/liveScores.js'
 
 function createApp() {
   const app = express()
@@ -21,6 +23,9 @@ function createApp() {
   app.use('/api/venues', venuesRouter)
   app.use('/api/gates', gatesRouter)
   app.use('/api/transport', transportRouter)
+  app.use('/api/events', eventsRouter)
+  app.use('/api/live-scores', liveScoresRouter)
+
 
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' } })

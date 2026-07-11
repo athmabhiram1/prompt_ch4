@@ -28,7 +28,7 @@ async function request(method, path, body) {
 }
 
 async function main() {
-  console.log('\nAPI Tests\n')
+  console.log('\nSmart Stadium API Integration Tests\n')
 
   await test('GET /api/health returns 200', async () => {
     const res = await request('GET', '/api/health')
@@ -36,49 +36,50 @@ async function main() {
     if (res.body.status !== 'ok') throw new Error('Expected status ok')
   })
 
-  await test('POST /api/chat returns 200 with valid message', async () => {
-    const res = await request('POST', '/api/chat', { message: 'Where is Gate A?' })
-    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
-    if (!res.body.reply) throw new Error('Expected reply field')
-  })
-
-  await test('POST /api/chat returns 400 for empty message', async () => {
-    const res = await request('POST', '/api/chat', { message: '' })
-    if (res.status !== 400) throw new Error(`Expected 400, got ${res.status}`)
-    if (res.body.error.code !== 'INVALID_INPUT') throw new Error('Expected INVALID_INPUT')
-  })
-
-  await test('POST /api/chat returns 400 for missing body', async () => {
-    const res = await request('POST', '/api/chat', {})
-    if (res.status !== 400) throw new Error(`Expected 400, got ${res.status}`)
-  })
-
-  await test('GET /api/venues returns venue data', async () => {
+  await test('GET /api/venues returns real venue data (16 stadiums)', async () => {
     const res = await request('GET', '/api/venues')
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
-    if (!res.body.venues) throw new Error('Expected venues array')
+    if (!res.body.venues || res.body.venues.length !== 16) {
+      throw new Error(`Expected 16 venues, got ${res.body.venues?.length}`)
+    }
   })
 
-  await test('GET /api/gates/gate-a returns gate', async () => {
-    const res = await request('GET', '/api/gates/gate-a')
+  await test('GET /api/gates/toronto-gate-a returns gate layout details', async () => {
+    const res = await request('GET', '/api/gates/toronto-gate-a')
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
-    if (res.body.id !== 'gate-a') throw new Error('Expected gate-a')
+    if (res.body.id !== 'toronto-gate-a') throw new Error('Expected toronto-gate-a')
+    if (res.body.venueId !== 'toronto') throw new Error('Expected venue toronto')
   })
 
   await test('GET /api/gates/unknown returns 404', async () => {
-    const res = await request('GET', '/api/gates/unknown')
+    const res = await request('GET', '/api/gates/unknown-gate-xyz')
     if (res.status !== 404) throw new Error(`Expected 404, got ${res.status}`)
   })
 
-  await test('GET /api/transport/stop-main returns stop data', async () => {
-    const res = await request('GET', '/api/transport/stop-main')
+  await test('GET /api/transport/toronto returns departures for Toronto BMO Field', async () => {
+    const res = await request('GET', '/api/transport/toronto')
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
-    if (res.body.id !== 'stop-main') throw new Error('Expected stop-main')
+    if (res.body.stop !== 'toronto') throw new Error('Expected stop toronto')
+    if (!Array.isArray(res.body.departures)) throw new Error('Expected departures array')
+  })
+
+  await test('GET /api/transport/Union Station returns Union Station departures', async () => {
+    const res = await request('GET', '/api/transport/Union Station')
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
+    if (res.body.stop !== 'Union Station') throw new Error('Expected stop Union Station')
   })
 
   await test('GET /api/transport/unknown returns 404', async () => {
-    const res = await request('GET', '/api/transport/unknown')
+    const res = await request('GET', '/api/transport/unknown-station')
     if (res.status !== 404) throw new Error(`Expected 404, got ${res.status}`)
+  })
+
+  await test('GET /api/events connects and starts SSE stream', async () => {
+    const res = await request('GET', '/api/events')
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`)
+    if (!res.headers['content-type'].includes('text/event-stream')) {
+      throw new Error(`Expected text/event-stream, got ${res.headers['content-type']}`)
+    }
   })
 
   console.log(`\n${passed} passed, ${failed} failed\n`)

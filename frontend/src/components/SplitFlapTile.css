@@ -1,0 +1,110 @@
+.split-flap-tile {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  width: 44px;
+  height: 66px;
+  background: linear-gradient(180deg, #0d1825 0%, #0a121e 100%);
+  border: 1px solid rgba(243, 245, 242, 0.18);
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--chalk-white);
+  overflow: hidden;
+  user-select: none;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(243, 245, 242, 0.08);
+  perspective: 200px;
+}
+
+.flap-segment {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-segment.top {
+  top: 0;
+  background: linear-gradient(180deg, #111f2f 0%, #0d1825 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.flap-segment.top span {
+  transform: translateY(50%);
+}
+
+.flap-segment.bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #0a121e 0%, #0d1825 100%);
+  border-radius: 0 0 3px 3px;
+  transform-origin: top center;
+}
+
+.flap-segment.bottom span {
+  transform: translateY(-50%);
+}
+
+.split-line {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.7) 20%, rgba(0, 0, 0, 0.7) 80%, transparent);
+  z-index: 3;
+}
+
+.split-flap-tile.flipping .flap-segment.top {
+  animation: flip-top 0.08s ease-in infinite alternate;
+}
+
+.split-flap-tile.flipping .flap-segment.bottom {
+  animation: flip-bottom 0.08s ease-out infinite alternate;
+}
+
+@keyframes flip-top {
+  0% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: rotateX(-35deg);
+    filter: brightness(0.6);
+  }
+}
+
+@keyframes flip-bottom {
+  0% {
+    transform: rotateX(35deg);
+    filter: brightness(0.6);
+  }
+  100% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+@media (max-width: 576px) {
+  .split-flap-tile {
+    width: 26px;
+    height: 40px;
+    font-size: 24px;
+    border-radius: 3px;
+  }
+  .split-line {
+    top: calc(50% - 0.5px);
+    height: 1px;
+  }
+}

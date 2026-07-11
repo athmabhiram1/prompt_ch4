@@ -1,0 +1,58 @@
+{
+  "venues": {
+    "toronto": [
+      { "type": "metro", "route": "Line 1 Yonge-University", "stopName": "Union Station", "nextDepartures": ["14:35", "14:45", "14:55"], "status": "normal", "frequency_min": 10 },
+      { "type": "streetcar", "route": "509 Harbourfront", "stopName": "Queens Quay & Rees St", "nextDepartures": ["14:32", "14:38", "14:44"], "status": "minor delays", "frequency_min": 6 },
+      { "type": "shuttle", "route": "Shuttle T1 (Express)", "stopName": "Exhibition Loop (BMO Field)", "nextDepartures": ["14:30", "14:40", "14:50"], "status": "crowded", "frequency_min": 10 }
+    ],
+    "vancouver": [
+      { "type": "metro", "route": "SkyTrain Expo Line", "stopName": "Stadium-Chinatown Station", "nextDepartures": ["14:31", "14:34", "14:37"], "status": "normal", "frequency_min": 3 },
+      { "type": "shuttle", "route": "Shuttle V1 (Park & Ride)", "stopName": "BC Place Stop C", "nextDepartures": ["14:35", "14:45", "14:55"], "status": "normal", "frequency_min": 10 }
+    ],
+    "mexico-city": [
+      { "type": "metro", "route": "Metro Linea 3", "stopName": "Universidad", "nextDepartures": ["14:33", "14:39", "14:45"], "status": "normal", "frequency_min": 6 },
+      { "type": "light_rail", "route": "Tren Ligero", "stopName": "Estadio Azteca Station", "nextDepartures": ["14:30", "14:35", "14:40"], "status": "very crowded", "frequency_min": 5 }
+    ],
+    "monterrey": [
+      { "type": "metro", "route": "Metrorrey Linea 1", "stopName": "Exposición Station", "nextDepartures": ["14:36", "14:42", "14:48"], "status": "normal", "frequency_min": 6 }
+    ],
+    "guadalajara": [
+      { "type": "bus", "route": "Mi Macro Periférico", "stopName": "Estación Estadio Chivas", "nextDepartures": ["14:34", "14:41", "14:48"], "status": "normal", "frequency_min": 7 }
+    ],
+    "new-york-nj": [
+      { "type": "train", "route": "NJ Transit Meadowlands Rail Line", "stopName": "Meadowlands Station", "nextDepartures": ["14:30", "14:45", "15:00"], "status": "normal", "frequency_min": 15 },
+      { "type": "shuttle", "route": "MetLife Stadium Bus Loop", "stopName": "Bus Loop Lot G", "nextDepartures": ["14:32", "14:38", "14:44"], "status": "minor delays", "frequency_min": 6 }
+    ],
+    "los-angeles": [
+      { "type": "metro", "route": "K Line", "stopName": "Downtown Inglewood Station", "nextDepartures": ["14:30", "14:40", "14:50"], "status": "normal", "frequency_min": 10 },
+      { "type": "shuttle", "route": "SoFi Stadium Express", "stopName": "SoFi Transit Center", "nextDepartures": ["14:31", "14:37", "14:43"], "status": "crowded", "frequency_min": 6 }
+    ],
+    "dallas": [
+      { "type": "shuttle", "route": "Arlington Entertainment District Trolley", "stopName": "Trolley Stop 3 (AT&T Stadium)", "nextDepartures": ["14:35", "14:45", "14:55"], "status": "normal", "frequency_min": 10 }
+    ],
+    "houston": [
+      { "type": "metro", "route": "METRORail Red Line", "stopName": "Stadium Park / Astrodome Station", "nextDepartures": ["14:30", "14:36", "14:42"], "status": "normal", "frequency_min": 6 }
+    ],
+    "atlanta": [
+      { "type": "metro", "route": "MARTA Blue/Green Line", "stopName": "GWCC/CNN Center Station", "nextDepartures": ["14:32", "14:37", "14:42"], "status": "normal", "frequency_min": 5 }
+    ],
+    "san-francisco": [
+      { "type": "light_rail", "route": "VTA Light Rail Lemoore Line", "stopName": "Great America Station", "nextDepartures": ["14:30", "14:40", "14:50"], "status": "normal", "frequency_min": 10 }
+    ],
+    "boston": [
+      { "type": "train", "route": "MBTA Commuter Rail", "stopName": "Gillette Stadium Station", "nextDepartures": ["14:45", "15:15"], "status": "normal", "frequency_min": 30 }
+    ],
+    "miami": [
+      { "type": "shuttle", "route": "Hard Rock Stadium Shuttle", "stopName": "Shuttle Lot 18", "nextDepartures": ["14:35", "14:45", "14:55"], "status": "normal", "frequency_min": 10 }
+    ],
+    "philadelphia": [
+      { "type": "metro", "route": "Broad Street Line (BSL)", "stopName": "NRG Station (Broad & Pattison)", "nextDepartures": ["14:30", "14:35", "14:40"], "status": "normal", "frequency_min": 5 }
+    ],
+    "seattle": [
+      { "type": "metro", "route": "Link Light Rail 1 Line", "stopName": "Stadium Station", "nextDepartures": ["14:32", "14:38", "14:44"], "status": "normal", "frequency_min": 6 }
+    ],
+    "kansas-city": [
+      { "type": "shuttle", "route": "RideKC Arrowhead Express", "stopName": "Arrowhead Bus Loop", "nextDepartures": ["14:30", "14:45", "15:00"], "status": "normal", "frequency_min": 15 }
+    ]
+  }
+}

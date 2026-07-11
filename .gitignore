@@ -4,3 +4,14 @@ dist/
 *.log
 .DS_Store
 coverage/
+# offline-rag dev artifacts (never commit)
+offline-rag/.venv/
+offline-rag/.lightrag_working/
+# Playwright MCP auto-generated artifacts
+.playwright-mcp/
+__pycache__/
+*.pyc
+# Design assets from Stitch (6 MB, not part of build)
+stitch_world_cup_ai_concierge/
+# OS files
+Thumbs.db

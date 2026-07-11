@@ -1,41 +1,82 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
+import { getVenueCrowdState } from './crowdSimulator.js'
 
 const crowdTool = {
   name: 'getCrowdDensity',
-  description: 'Get the current crowd density at stadium gates and zones, with suggested alternatives if crowded.',
+  description: 'Get the current or predicted crowd density at stadium gates, queue lengths, and wait times, with recommended alternatives.',
   parameters: {
     type: 'object',
     properties: {
-      gateId: { type: 'string', description: 'Optional: specific gate ID to check. Returns all gates if omitted.' },
+      venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
+      gateId: { type: 'string', description: 'Optional: specific gate ID to check (e.g., toronto-gate-a)' },
+      minutesAhead: { type: 'number', description: 'Optional: number of minutes in the future to predict crowd conditions.' },
     },
+    required: ['venueId'],
   },
 }
 
+/**
+ * Handles the getCrowdDensity tool call.
+ * @param {object} args 
+ * @returns {Promise<object>}
+ */
 async function crowdHandler(args) {
-  const data = JSON.parse(
-    await readFile(join(__dirname, '..', '..', 'data', 'crowd_feed.json'), 'utf-8'),
-  )
-  if (args.gateId) {
-    const gate = data.gates.find((g) => g.id === args.gateId)
-    if (!gate) return { error: `Gate ${args.gateId} not found` }
-    const alternate = data.gates.find((g) => g.density === 'low' && g.id !== args.gateId)
-    return {
-      gate: gate.id,
-      density: gate.density,
-      waitTime: gate.waitTime,
-      suggestedAlternate: alternate ? { gate: alternate.id, density: alternate.density } : null,
-    }
-  }
+  const { venueId, gateId, minutesAhead } = args
+  const targetTime = minutesAhead ? new Date(Date.now() + minutesAhead * 60 * 1000) : new Date()
 
-  const lowDensity = data.gates.filter((g) => g.density === 'low')
-  return {
-    allGates: data.gates,
-    recommendation: lowDensity.length > 0 ? `Gate ${lowDensity[0].id} is least crowded` : 'All gates are busy',
-    suggestedAlternate: lowDensity.length > 0 ? lowDensity[0].id : null,
+  try {
+    const crowdState = await getVenueCrowdState(venueId, targetTime)
+
+    if (gateId) {
+      const gate = crowdState.gates.find((g) => g.id.toLowerCase() === gateId.toLowerCase())
+      if (!gate) {
+        return { error: `Gate ${gateId} not found at venue ${venueId}` }
+      }
+
+      // Suggest alternate gate if density is not low
+      const alternates = crowdState.gates.filter(
+        (g) => g.id.toLowerCase() !== gateId.toLowerCase() && g.status === 'open'
+      )
+      // Sort by wait time
+      alternates.sort((a, b) => parseInt(a.waitTime) - parseInt(b.waitTime))
+      const suggestedAlternate = alternates.length > 0 ? alternates[0] : null
+
+      return {
+        venueId,
+        prediction: !!minutesAhead,
+        minutesAhead: minutesAhead || 0,
+        gate: gate.id,
+        status: gate.status,
+        density: gate.density,
+        waitTime: gate.waitTime,
+        peopleInQueue: gate.peopleInQueue,
+        suggestedAlternate: suggestedAlternate
+          ? {
+              gateId: suggestedAlternate.id,
+              density: suggestedAlternate.density,
+              waitTime: suggestedAlternate.waitTime,
+            }
+          : null,
+      }
+    }
+
+    // Return overall state
+    const openGates = crowdState.gates.filter((g) => g.status === 'open')
+    openGates.sort((a, b) => parseInt(a.waitTime) - parseInt(b.waitTime))
+    const bestGate = openGates.length > 0 ? openGates[0] : null
+
+    return {
+      venueId,
+      prediction: !!minutesAhead,
+      minutesAhead: minutesAhead || 0,
+      overallDensity: crowdState.overallDensity,
+      totalAttendance: crowdState.totalAttendance,
+      allGates: crowdState.gates,
+      recommendation: bestGate
+        ? `${bestGate.id.toUpperCase()} is the least crowded with a wait time of ${bestGate.waitTime}.`
+        : 'All gates are currently closed or busy.',
+    }
+  } catch (err) {
+    return { error: err.message }
   }
 }
 

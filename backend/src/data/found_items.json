@@ -1,0 +1,47 @@
+[
+  {
+    "id": "FOUND-001",
+    "itemType": "wallet",
+    "description": "Black leather bifold wallet with a Visa card and some Canadian dollar bills inside.",
+    "venueId": "toronto",
+    "foundLocation": "Section 101 Row F under seat 12",
+    "timestamp": "2026-07-10T14:20:00.000Z",
+    "status": "claimed"
+  },
+  {
+    "id": "FOUND-002",
+    "itemType": "phone",
+    "description": "iPhone 13 Pro with a dark blue silicone case and a cracked screen protector.",
+    "venueId": "vancouver",
+    "foundLocation": "Gate B security scanner basket",
+    "timestamp": "2026-07-10T15:05:00.000Z",
+    "status": "unclaimed"
+  },
+  {
+    "id": "FOUND-003",
+    "itemType": "keys",
+    "description": "Set of keys on a metal keyring with a black leather strap and a red Honda car fob.",
+    "venueId": "toronto",
+    "foundLocation": "North Parking Lot P1 near Row 4",
+    "timestamp": "2026-07-10T13:45:00.000Z",
+    "status": "unclaimed"
+  },
+  {
+    "id": "FOUND-004",
+    "itemType": "documents",
+    "description": "British passport under the name of John Alexander Doe.",
+    "venueId": "mexico-city",
+    "foundLocation": "VIP Palcos Lounge Area restroom",
+    "timestamp": "2026-07-10T15:30:00.000Z",
+    "status": "unclaimed"
+  },
+  {
+    "id": "FOUND-005",
+    "itemType": "bag",
+    "description": "Red Nike backpack containing a gray hoodie, charging cables, and an empty water bottle.",
+    "venueId": "los-angeles",
+    "foundLocation": "Section 204 concourse beverage table",
+    "timestamp": "2026-07-10T16:10:00.000Z",
+    "status": "unclaimed"
+  }
+]

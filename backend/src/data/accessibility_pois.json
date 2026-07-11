@@ -1,46 +1,59 @@
 {
-  "pointsOfInterest": [
-    {
-      "id": "wr-001",
-      "category": "wheelchair_route",
-      "location": "Main Entrance",
-      "description": "Wheelchair-accessible ramp at the south side of the main entrance. Elevator access to all levels.",
-      "details": "Elevators available at Gates A, B, and D. Ramps at all major entrances."
-    },
-    {
-      "id": "wr-002",
-      "category": "wheelchair_route",
-      "location": "Section 101",
-      "description": "Wheelchair seating area with companion seats. Accessible via elevator from Gate A.",
-      "details": "10 wheelchair spaces with companion seating available."
-    },
-    {
-      "id": "sz-001",
-      "category": "sensory_zone",
-      "location": "Level 1 North",
-      "description": "Quiet sensory-friendly zone with reduced noise, dimmed lighting, and comfortable seating.",
-      "details": "Open 2 hours before match until 30 min after. Earplugs and fidget tools available."
-    },
-    {
-      "id": "sz-002",
-      "category": "sensory_zone",
-      "location": "Level 3 East",
-      "description": "Family-friendly sensory room with activities for children with sensory sensitivities.",
-      "details": "Staffed by trained volunteers. Noise-cancelling headphones provided."
-    },
-    {
-      "id": "as-001",
-      "category": "assistive_service",
-      "location": "Main Concourse",
-      "description": "Assistive technology rental: hearing loop receivers, magnifiers, and captioning devices.",
-      "details": "Free rental with ID deposit. Available at all guest service booths."
-    },
-    {
-      "id": "as-002",
-      "category": "assistive_service",
-      "location": "Gate B Entrance",
-      "description": "Guide dog relief area with artificial turf and waste disposal.",
-      "details": "Located 20m to the right of Gate B entrance. Clearly marked."
-    }
-  ]
+  "venues": {
+    "toronto": [
+      {
+        "id": "toronto-poi-1",
+        "category": "wheelchair_route",
+        "location": "North Parking (P1) to Gate A",
+        "description": "Smooth step-free concrete walkway straight to Gate A. Automatic doors at entry.",
+        "details": "Elevator access to all seating levels is available at Gate A, B, and C."
+      },
+      {
+        "id": "toronto-poi-2",
+        "category": "sensory_zone",
+        "location": "Level 1 North",
+        "description": "Quiet sensory-friendly zone with reduced noise, dimmed lighting, and comfortable seating.",
+        "details": "Open 2 hours before kickoff until 30 min after match. Quiet bags with headphones/fidgets available."
+      },
+      {
+        "id": "toronto-poi-3",
+        "category": "assistive_service",
+        "location": "Gate B Entrance",
+        "description": "Guide dog relief area with artificial turf and waste disposal.",
+        "details": "Located 20m to the right of the Gate B entrance. Clearly marked with signpost."
+      }
+    ],
+    "vancouver": [
+      {
+        "id": "vancouver-poi-1",
+        "category": "wheelchair_route",
+        "location": "West Garage to Gate A",
+        "description": "Elevator in garage to Level G, then direct step-free entry to Gate A.",
+        "details": "All levels are served by elevators at Gate A."
+      },
+      {
+        "id": "vancouver-poi-2",
+        "category": "sensory_zone",
+        "location": "Level 3 Suite Area",
+        "description": "Quiet sensory room staffed by trained volunteers. Noise-cancelling headphones provided.",
+        "details": "Free to use for families with children or adults experiencing sensory overload."
+      }
+    ],
+    "mexico-city": [
+      {
+        "id": "mexico-poi-1",
+        "category": "wheelchair_route",
+        "location": "Gate A (Main) to Lower-East Section",
+        "description": "Pedestrian plaza walkways with accessible low-grade ramps on the right side.",
+        "details": "ADA ramps lead directly down to the Lower-East designated seating bowl."
+      },
+      {
+        "id": "mexico-poi-2",
+        "category": "sensory_zone",
+        "location": "Zona Especial Poniente",
+        "description": "Dimmed lighting and soundproofing materials in a private suite converted for sensory safety.",
+        "details": "Request access at the main Customer Service desk near Gate A."
+      }
+    ]
+  }
 }

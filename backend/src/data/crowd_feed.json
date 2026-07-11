@@ -1,12 +1,131 @@
 {
-  "timestamp": "2026-07-15T14:30:00Z",
-  "gates": [
-    { "id": "gate-a", "density": "high", "waitTime": "12 min", "peopleInQueue": 340 },
-    { "id": "gate-b", "density": "medium", "waitTime": "5 min", "peopleInQueue": 120 },
-    { "id": "gate-c", "density": "low", "waitTime": "1 min", "peopleInQueue": 15 },
-    { "id": "gate-d", "density": "high", "waitTime": "15 min", "peopleInQueue": 420 },
-    { "id": "gate-e", "density": "low", "waitTime": "0 min", "peopleInQueue": 0, "status": "closed" }
-  ],
-  "overallDensity": "high",
-  "totalAttendance": 62000
+  "kickoffTime": "2026-07-15T19:00:00Z",
+  "venues": {
+    "toronto": {
+      "overallDensity": "medium",
+      "totalAttendance": 32000,
+      "gates": [
+        { "id": "toronto-gate-a", "baseDensity": 0.4, "waitTimeMinPer100": 3, "peopleInQueue": 120 },
+        { "id": "toronto-gate-b", "baseDensity": 0.3, "waitTimeMinPer100": 2.5, "peopleInQueue": 80 },
+        { "id": "toronto-gate-c", "baseDensity": 0.1, "waitTimeMinPer100": 2, "peopleInQueue": 15 },
+        { "id": "toronto-gate-d", "baseDensity": 0.0, "waitTimeMinPer100": 0, "peopleInQueue": 0, "status": "closed" }
+      ]
+    },
+    "vancouver": {
+      "overallDensity": "low",
+      "totalAttendance": 15000,
+      "gates": [
+        { "id": "vancouver-gate-a", "baseDensity": 0.2, "waitTimeMinPer100": 3, "peopleInQueue": 40 },
+        { "id": "vancouver-gate-b", "baseDensity": 0.15, "waitTimeMinPer100": 3, "peopleInQueue": 30 },
+        { "id": "vancouver-gate-c", "baseDensity": 0.05, "waitTimeMinPer100": 2, "peopleInQueue": 5 }
+      ]
+    },
+    "mexico-city": {
+      "overallDensity": "high",
+      "totalAttendance": 78000,
+      "gates": [
+        { "id": "mexico-gate-a", "baseDensity": 0.7, "waitTimeMinPer100": 4, "peopleInQueue": 450 },
+        { "id": "mexico-gate-b", "baseDensity": 0.6, "waitTimeMinPer100": 3.5, "peopleInQueue": 380 },
+        { "id": "mexico-gate-c", "baseDensity": 0.2, "waitTimeMinPer100": 1.5, "peopleInQueue": 40 }
+      ]
+    },
+    "monterrey": {
+      "overallDensity": "medium",
+      "totalAttendance": 35000,
+      "gates": [
+        { "id": "monterrey-gate-a", "baseDensity": 0.45, "waitTimeMinPer100": 3, "peopleInQueue": 150 },
+        { "id": "monterrey-gate-b", "baseDensity": 0.35, "waitTimeMinPer100": 3, "peopleInQueue": 100 }
+      ]
+    },
+    "guadalajara": {
+      "overallDensity": "medium",
+      "totalAttendance": 30000,
+      "gates": [
+        { "id": "guadalajara-gate-a", "baseDensity": 0.4, "waitTimeMinPer100": 3, "peopleInQueue": 130 },
+        { "id": "guadalajara-gate-b", "baseDensity": 0.3, "waitTimeMinPer100": 3, "peopleInQueue": 90 }
+      ]
+    },
+    "new-york-nj": {
+      "overallDensity": "high",
+      "totalAttendance": 68000,
+      "gates": [
+        { "id": "nynj-gate-a", "baseDensity": 0.65, "waitTimeMinPer100": 3.5, "peopleInQueue": 390 },
+        { "id": "nynj-gate-b", "baseDensity": 0.55, "waitTimeMinPer100": 3.5, "peopleInQueue": 280 },
+        { "id": "nynj-gate-c", "baseDensity": 0.2, "waitTimeMinPer100": 2, "peopleInQueue": 50 }
+      ]
+    },
+    "los-angeles": {
+      "overallDensity": "medium",
+      "totalAttendance": 55000,
+      "gates": [
+        { "id": "la-gate-a", "baseDensity": 0.5, "waitTimeMinPer100": 3, "peopleInQueue": 200 },
+        { "id": "la-gate-b", "baseDensity": 0.45, "waitTimeMinPer100": 3, "peopleInQueue": 180 },
+        { "id": "la-gate-c", "baseDensity": 0.15, "waitTimeMinPer100": 2, "peopleInQueue": 30 }
+      ]
+    },
+    "dallas": {
+      "overallDensity": "medium",
+      "totalAttendance": 52000,
+      "gates": [
+        { "id": "dallas-gate-a", "baseDensity": 0.48, "waitTimeMinPer100": 3, "peopleInQueue": 190 },
+        { "id": "dallas-gate-b", "baseDensity": 0.42, "waitTimeMinPer100": 3, "peopleInQueue": 160 }
+      ]
+    },
+    "houston": {
+      "overallDensity": "low",
+      "totalAttendance": 28000,
+      "gates": [
+        { "id": "houston-gate-a", "baseDensity": 0.35, "waitTimeMinPer100": 3, "peopleInQueue": 90 }
+      ]
+    },
+    "atlanta": {
+      "overallDensity": "medium",
+      "totalAttendance": 42000,
+      "gates": [
+        { "id": "atlanta-gate-a", "baseDensity": 0.45, "waitTimeMinPer100": 3, "peopleInQueue": 140 }
+      ]
+    },
+    "san-francisco": {
+      "overallDensity": "low",
+      "totalAttendance": 31000,
+      "gates": [
+        { "id": "sf-gate-a", "baseDensity": 0.38, "waitTimeMinPer100": 3, "peopleInQueue": 105 }
+      ]
+    },
+    "boston": {
+      "overallDensity": "low",
+      "totalAttendance": 22000,
+      "gates": [
+        { "id": "boston-gate-a", "baseDensity": 0.28, "waitTimeMinPer100": 3, "peopleInQueue": 65 }
+      ]
+    },
+    "miami": {
+      "overallDensity": "medium",
+      "totalAttendance": 38000,
+      "gates": [
+        { "id": "miami-gate-a", "baseDensity": 0.42, "waitTimeMinPer100": 3, "peopleInQueue": 115 }
+      ]
+    },
+    "philadelphia": {
+      "overallDensity": "medium",
+      "totalAttendance": 39000,
+      "gates": [
+        { "id": "philly-gate-a", "baseDensity": 0.44, "waitTimeMinPer100": 3, "peopleInQueue": 125 }
+      ]
+    },
+    "seattle": {
+      "overallDensity": "low",
+      "totalAttendance": 24000,
+      "gates": [
+        { "id": "seattle-gate-a", "baseDensity": 0.3, "waitTimeMinPer100": 3, "peopleInQueue": 75 }
+      ]
+    },
+    "kansas-city": {
+      "overallDensity": "low",
+      "totalAttendance": 26000,
+      "gates": [
+        { "id": "kc-gate-a", "baseDensity": 0.32, "waitTimeMinPer100": 3, "peopleInQueue": 80 }
+      ]
+    }
+  }
 }
