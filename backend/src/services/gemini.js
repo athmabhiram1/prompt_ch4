@@ -47,7 +47,7 @@ class SimpleLRUCache {
   /**
    * @param {number} maxSize - Maximum number of entries before eviction
    */
-  constructor(maxSize = 50) {
+  constructor(maxSize = CACHE_MAX_SIZE) {
     this.maxSize = maxSize
     this.cache = new Map()
   }
@@ -320,7 +320,7 @@ async function runAssistantTurn({ userMessage, language, sessionId }) {
 
     let response
     let attempts = 0
-    const maxAttempts = 2
+    const maxAttempts = FALLBACK_MAX_ATTEMPTS
 
     try {
       while (attempts < maxAttempts) {
