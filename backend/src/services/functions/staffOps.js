@@ -16,7 +16,7 @@ const loggedIncidents = [
     notes: 'Gate A scanner 3 failing to read tickets. Under review.',
     timestamp: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
     status: 'dispatched',
-    assignedStaff: null
+    assignedStaff: null,
   },
   {
     incidentId: 'INC-1783700000000-202',
@@ -26,31 +26,51 @@ const loggedIncidents = [
     notes: 'Heat exhaustion reported near concession queues. Responder onsite.',
     timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
     status: 'responding',
-    assignedStaff: 'Steward-42'
-  }
+    assignedStaff: 'Steward-42',
+  },
 ]
 
 const staffOpsTools = [
   {
     name: 'getVenueStatus',
-    description: 'Get internal tournament operations status for a venue, including crowd occupancy vs capacity and gate staffing alerts (Staff/Organizer only).',
+    description:
+      'Get internal tournament operations status for a venue, including crowd occupancy vs capacity and gate staffing alerts (Staff/Organizer only).',
     parameters: {
       type: 'object',
       properties: {
-        venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
+        venueId: {
+          type: 'string',
+          description:
+            'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)',
+        },
       },
       required: ['venueId'],
     },
   },
   {
     name: 'reportIncident',
-    description: 'Log and dispatch an operational, safety, or crowd incident at a specific gate or zone (Staff/Organizer only).',
+    description:
+      'Log and dispatch an operational, safety, or crowd incident at a specific gate or zone (Staff/Organizer only).',
     parameters: {
       type: 'object',
       properties: {
         venueId: { type: 'string', description: 'The ID of the venue where the incident occurred' },
-        gateId: { type: 'string', description: 'The gate or area ID where the incident is reported (e.g. toronto-gate-a)' },
-        type: { type: 'string', enum: ['medical', 'violence', 'crowd_bottleneck', 'gate_malfunction', 'ticket_scanner_issue', 'other'], description: 'Category of the incident' },
+        gateId: {
+          type: 'string',
+          description: 'The gate or area ID where the incident is reported (e.g. toronto-gate-a)',
+        },
+        type: {
+          type: 'string',
+          enum: [
+            'medical',
+            'violence',
+            'crowd_bottleneck',
+            'gate_malfunction',
+            'ticket_scanner_issue',
+            'other',
+          ],
+          description: 'Category of the incident',
+        },
         notes: { type: 'string', description: 'Detailed observations or actions taken' },
       },
       required: ['venueId', 'gateId', 'type', 'notes'],
@@ -58,33 +78,45 @@ const staffOpsTools = [
   },
   {
     name: 'getActiveIncidents',
-    description: 'Retrieve a list of active incidents reported at a specific venue that require resolution or dispatch actions (Staff/Organizer only).',
+    description:
+      'Retrieve a list of active incidents reported at a specific venue that require resolution or dispatch actions (Staff/Organizer only).',
     parameters: {
       type: 'object',
       properties: {
-        venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city)' }
+        venueId: {
+          type: 'string',
+          description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city)',
+        },
       },
-      required: ['venueId']
-    }
+      required: ['venueId'],
+    },
   },
   {
     name: 'assignStaffToIncident',
-    description: 'Assign a staff member or volunteer responder to a reported incident and update its status (Staff/Organizer only).',
+    description:
+      'Assign a staff member or volunteer responder to a reported incident and update its status (Staff/Organizer only).',
     parameters: {
       type: 'object',
       properties: {
-        incidentId: { type: 'string', description: 'The ID of the incident to assign (e.g. INC-1783700000000-101)' },
-        stewardId: { type: 'string', description: 'The name or ID of the staff member or volunteer being assigned (e.g. Steward-45, Supervisor-10)' }
+        incidentId: {
+          type: 'string',
+          description: 'The ID of the incident to assign (e.g. INC-1783700000000-101)',
+        },
+        stewardId: {
+          type: 'string',
+          description:
+            'The name or ID of the staff member or volunteer being assigned (e.g. Steward-45, Supervisor-10)',
+        },
       },
-      required: ['incidentId', 'stewardId']
-    }
-  }
+      required: ['incidentId', 'stewardId'],
+    },
+  },
 ]
 
 /**
  * Handles getVenueStatus tool call.
  * Reports occupancy metrics and mocks staffing indicators.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function getVenueStatusHandler(args) {
@@ -112,9 +144,10 @@ async function getVenueStatusHandler(args) {
       // If queue is long, maybe we are understaffed
       const required = Math.max(1, Math.ceil(g.peopleInQueue / 100))
       // Mocks: Gate A is understaffed if crowd is medium or high
-      const actual = g.id.endsWith('gate-a') && g.peopleInQueue > 100
-        ? Math.max(1, required - 2) // Understaffed
-        : required
+      const actual =
+        g.id.endsWith('gate-a') && g.peopleInQueue > 100
+          ? Math.max(1, required - 2) // Understaffed
+          : required
 
       return {
         gateId: g.id,
@@ -124,7 +157,10 @@ async function getVenueStatusHandler(args) {
         stewards: actual,
         requiredStewards: required,
         alert: actual < required,
-        alertMessage: actual < required ? `UNDERSTAFFED: Need ${required - actual} more stewards at ${g.id.toUpperCase()}` : null,
+        alertMessage:
+          actual < required
+            ? `UNDERSTAFFED: Need ${required - actual} more stewards at ${g.id.toUpperCase()}`
+            : null,
       }
     })
 
@@ -135,12 +171,15 @@ async function getVenueStatusHandler(args) {
       venueName: venue.name,
       capacity: venue.capacity,
       currentAttendance: crowdState.totalAttendance,
-      occupancyPercentage: parseFloat(((crowdState.totalAttendance / venue.capacity) * 100).toFixed(2)),
+      occupancyPercentage: parseFloat(
+        ((crowdState.totalAttendance / venue.capacity) * 100).toFixed(2),
+      ),
       overallDensity: crowdState.overallDensity,
       gateStaffingDetails: gateStaffAlerts,
-      operationalAlerts: understaffedGates.length > 0
-        ? `Warning: ${understaffedGates.length} gates are currently understaffed according to fire code regulations.`
-        : 'All gates operating with sufficient staffing levels.',
+      operationalAlerts:
+        understaffedGates.length > 0
+          ? `Warning: ${understaffedGates.length} gates are currently understaffed according to fire code regulations.`
+          : 'All gates operating with sufficient staffing levels.',
     }
   } catch (err) {
     return { error: err.message }
@@ -150,7 +189,7 @@ async function getVenueStatusHandler(args) {
 /**
  * Handles reportIncident tool call.
  * Records incident to in-memory store and returns confirmation.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function reportIncidentHandler(args) {
@@ -165,7 +204,7 @@ async function reportIncidentHandler(args) {
     notes,
     timestamp: new Date().toISOString(),
     status: 'dispatched',
-    assignedStaff: null
+    assignedStaff: null,
   }
 
   loggedIncidents.push(newIncident)
@@ -180,25 +219,27 @@ async function reportIncidentHandler(args) {
 
 /**
  * Handles getActiveIncidents tool call.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function getActiveIncidentsHandler(args) {
   const { venueId } = args
   const cleanVenue = venueId.toLowerCase()
 
-  const active = loggedIncidents.filter((inc) => inc.venueId === cleanVenue && inc.status !== 'resolved')
+  const active = loggedIncidents.filter(
+    (inc) => inc.venueId === cleanVenue && inc.status !== 'resolved',
+  )
 
   return {
     venueId,
     activeIncidentsCount: active.length,
-    incidents: active
+    incidents: active,
   }
 }
 
 /**
  * Handles assignStaffToIncident tool call.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function assignStaffToIncidentHandler(args) {
@@ -218,15 +259,15 @@ async function assignStaffToIncidentHandler(args) {
     incidentId,
     assignedStaff: stewardId,
     status: incident.status,
-    message: `Staff member "${stewardId}" has been successfully assigned to Incident ${incidentId}. Incident status updated to "responding".`
+    message: `Staff member "${stewardId}" has been successfully assigned to Incident ${incidentId}. Incident status updated to "responding".`,
   }
 }
 
-export { 
-  staffOpsTools, 
-  getVenueStatusHandler, 
-  reportIncidentHandler, 
+export {
+  staffOpsTools,
+  getVenueStatusHandler,
+  reportIncidentHandler,
   getActiveIncidentsHandler,
   assignStaffToIncidentHandler,
-  loggedIncidents 
+  loggedIncidents,
 }

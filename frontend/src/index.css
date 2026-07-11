@@ -7,11 +7,16 @@
 /* ─── BASE BODY STYLING ─── */
 body {
   background-color: #111412;
-  background-image: radial-gradient(circle at top right, rgba(198, 255, 61, 0.05), transparent 40%),
-                    radial-gradient(circle at bottom left, rgba(0, 85, 234, 0.05), transparent 40%);
+  background-image:
+    radial-gradient(circle at top right, rgba(198, 255, 61, 0.05), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(0, 85, 234, 0.05), transparent 40%);
   color: #e1e3df;
   min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 /* Abstract Pitch Grid Pattern overlay */
@@ -20,7 +25,9 @@ body {
   inset: 0;
   opacity: 0.03;
   z-index: -1;
-  background-image: linear-gradient(#C6FF3D 1px, transparent 1px), linear-gradient(90deg, #C6FF3D 1px, transparent 1px);
+  background-image:
+    linear-gradient(#c6ff3d 1px, transparent 1px),
+    linear-gradient(90deg, #c6ff3d 1px, transparent 1px);
   background-size: 40px 40px;
   transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
   pointer-events: none;
@@ -124,7 +131,8 @@ body {
 }
 
 .duotone-img {
-  filter: grayscale(100%) sepia(100%) hue-rotate(60deg) saturate(300%) contrast(150%) opacity(0.8) drop-shadow(0 0 10px rgba(189, 245, 50, 0.3));
+  filter: grayscale(100%) sepia(100%) hue-rotate(60deg) saturate(300%) contrast(150%) opacity(0.8)
+    drop-shadow(0 0 10px rgba(189, 245, 50, 0.3));
   mix-blend-mode: screen;
 }
 
@@ -134,9 +142,18 @@ body {
 }
 
 @keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(198, 255, 61, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(198, 255, 61, 0); }
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(198, 255, 61, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(198, 255, 61, 0);
+  }
 }
 
 .live-pulse {
@@ -144,9 +161,18 @@ body {
 }
 
 @keyframes pulse-live-anim {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(189, 245, 50, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(189, 245, 50, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(189, 245, 50, 0); }
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(189, 245, 50, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(189, 245, 50, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(189, 245, 50, 0);
+  }
 }
 
 @keyframes dash {
@@ -160,17 +186,31 @@ body {
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(189, 245, 50, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(189, 245, 50, 0); }
-  100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(189, 245, 50, 0); }
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(189, 245, 50, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(189, 245, 50, 0);
+  }
+  100% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(189, 245, 50, 0);
+  }
 }
 .pulse-dot {
   animation: pulse-ring 2s infinite;
 }
 
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 0 10px rgba(198, 255, 61, 0.2); }
-  50% { box-shadow: 0 0 25px rgba(198, 255, 61, 0.6); }
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(198, 255, 61, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(198, 255, 61, 0.6);
+  }
 }
 .ai-breathe {
   animation: breathe 3s ease-in-out infinite;
@@ -185,7 +225,7 @@ body {
 .pitch-plane {
   transform: rotateX(60deg) rotateZ(-45deg);
   transform-origin: center;
-  box-shadow: -20px 20px 50px rgba(0,0,0,0.8);
+  box-shadow: -20px 20px 50px rgba(0, 0, 0, 0.8);
 }
 
 /* Custom Scrollbars */
@@ -197,11 +237,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #323633; 
+  background: #323633;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8d937b; 
+  background: #8d937b;
 }
 
 /* Reduced Motion class */

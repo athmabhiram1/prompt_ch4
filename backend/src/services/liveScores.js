@@ -1,8 +1,14 @@
 import { eventBus } from './eventStream.js'
 import { logger } from '../utils/logger.js'
+import { MOCK_FIXTURES, MOCK_STATS } from '../data/mockFixtures.js'
 
 const API_FOOTBALL_KEY = process.env.API_FOOTBALL_KEY
 const FOOTBALL_DATA_KEY = process.env.FOOTBALL_DATA_KEY
+
+const POLL_INTERVAL_LIVE_MS = 90000
+const POLL_INTERVAL_MOCK_MS = 30000
+const POLL_INTERVAL_INACTIVE_MS = 15 * 60 * 1000
+const STALE_THRESHOLD_MS = 15 * 60 * 1000
 
 // In-memory cache for scores and match stats
 let scoresCache = []
@@ -12,101 +18,23 @@ let lastUpdated = null
 // Active polling interval handler
 let pollTimeout = null
 
-// Mock matches today to use when running in simulation mode
-const MOCK_FIXTURES = [
-  {
-    fixture: {
-      id: 1001,
-      date: new Date(Date.now() - 30 * 60 * 1000).toISOString(), // Started 30 mins ago
-      status: { long: 'In Progress', short: '1H', elapsed: 30 },
-      venue: { name: 'BMO Field', city: 'Toronto' },
-    },
-    teams: {
-      home: { id: 1, name: 'USA', logo: 'https://media.api-sports.io/football/teams/1.png' },
-      away: { id: 2, name: 'England', logo: 'https://media.api-sports.io/football/teams/2.png' },
-    },
-    goals: { home: 1, away: 0 },
-    score: {
-      halftime: { home: null, away: null },
-      fulltime: { home: null, away: null },
-    },
-  },
-  {
-    fixture: {
-      id: 1002,
-      date: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(), // Starts in 2 hours
-      status: { long: 'Not Started', short: 'NS', elapsed: 0 },
-      venue: { name: 'Estadio Azteca', city: 'Mexico City' },
-    },
-    teams: {
-      home: { id: 3, name: 'Mexico', logo: 'https://media.api-sports.io/football/teams/3.png' },
-      away: { id: 4, name: 'Argentina', logo: 'https://media.api-sports.io/football/teams/4.png' },
-    },
-    goals: { home: null, away: null },
-    score: {
-      halftime: { home: null, away: null },
-      fulltime: { home: null, away: null },
-    },
-  },
-]
-
-// Mock match stats today
-const MOCK_STATS = new Map([
-  [
-    1001,
-    {
-      fixtureId: 1001,
-      stats: [
-        {
-          team: { id: 1, name: 'USA' },
-          statistics: [
-            { type: 'Ball Possession', value: '52%' },
-            { type: 'Shots on Goal', value: 3 },
-            { type: 'Total Shots', value: 6 },
-            { type: 'Fouls', value: 4 },
-            { type: 'Corner Kicks', value: 2 },
-            { type: 'Yellow Cards', value: 1 },
-            { type: 'Red Cards', value: 0 },
-          ],
-        },
-        {
-          team: { id: 2, name: 'England' },
-          statistics: [
-            { type: 'Ball Possession', value: '48%' },
-            { type: 'Shots on Goal', value: 1 },
-            { type: 'Total Shots', value: 4 },
-            { type: 'Fouls', value: 5 },
-            { type: 'Corner Kicks', value: 3 },
-            { type: 'Yellow Cards', value: 0 },
-            { type: 'Red Cards', value: 0 },
-          ],
-        },
-      ],
-      events: [
-        { time: { elapsed: 12 }, team: { id: 1, name: 'USA' }, player: { name: 'Pulisic' }, type: 'Goal', detail: 'Normal Goal' },
-        { time: { elapsed: 22 }, team: { id: 1, name: 'USA' }, player: { name: 'Adams' }, type: 'Card', detail: 'Yellow Card' },
-      ],
-    },
-  ],
-])
-
 /**
  * Determines whether we should run in mock simulation mode.
  * True if API keys are missing, empty, or default placeholders.
  * @returns {boolean}
  */
 export function isMockMode() {
-  const noApiFootball = !API_FOOTBALL_KEY || API_FOOTBALL_KEY.includes('your_api_football_key');
-  const noFootballData = !FOOTBALL_DATA_KEY || FOOTBALL_DATA_KEY.includes('your_football_data_key');
-  return noApiFootball && noFootballData;
+  const noApiFootball = !API_FOOTBALL_KEY || API_FOOTBALL_KEY.includes('your_api_football_key')
+  const noFootballData = !FOOTBALL_DATA_KEY || FOOTBALL_DATA_KEY.includes('your_football_data_key')
+  return noApiFootball && noFootballData
 }
 
 /**
  * Simulate live score and statistic updates for the in-progress mock matches.
  */
 function updateSimulationTick() {
-  logger.debug('[LiveScores] Simulating match tick update');
-  
+  logger.debug('[LiveScores] Simulating match tick update')
+
   for (const match of MOCK_FIXTURES) {
     if (match.fixture.status.short === '1H' || match.fixture.status.short === '2H') {
       // Increment match elapsed minutes
@@ -135,29 +63,31 @@ function updateSimulationTick() {
       if (stat) {
         // Random possession shift
         const homePoss = Math.min(80, Math.max(20, 50 + Math.floor(Math.sin(elapsed) * 10)))
-        stat.stats[0].statistics.find(s => s.type === 'Ball Possession').value = `${homePoss}%`
-        stat.stats[1].statistics.find(s => s.type === 'Ball Possession').value = `${100 - homePoss}%`
+        stat.stats[0].statistics.find((s) => s.type === 'Ball Possession').value = `${homePoss}%`
+        stat.stats[1].statistics.find((s) => s.type === 'Ball Possession').value =
+          `${100 - homePoss}%`
 
         // Random event trigger (goal, shot, card)
         const rand = Math.random()
         if (rand < 0.08) {
           // Increment shot
           const side = Math.random() < 0.5 ? 0 : 1
-          const totalShotsObj = stat.stats[side].statistics.find(s => s.type === 'Total Shots')
+          const totalShotsObj = stat.stats[side].statistics.find((s) => s.type === 'Total Shots')
           totalShotsObj.value = (totalShotsObj.value || 0) + 1
-          
+
           if (Math.random() < 0.4) {
-            const shotsOnGoalObj = stat.stats[side].statistics.find(s => s.type === 'Shots on Goal')
+            const shotsOnGoalObj = stat.stats[side].statistics.find(
+              (s) => s.type === 'Shots on Goal',
+            )
             shotsOnGoalObj.value = (shotsOnGoalObj.value || 0) + 1
-            
+
             // Goal simulation
             if (Math.random() < 0.3) {
               const team = match.teams[side === 0 ? 'home' : 'away']
-              const opponent = match.teams[side === 0 ? 'away' : 'home']
-              
+
               if (side === 0) match.goals.home += 1
               else match.goals.away += 1
-              
+
               stat.events.push({
                 time: { elapsed },
                 team: { id: team.id, name: team.name },
@@ -165,19 +95,25 @@ function updateSimulationTick() {
                 type: 'Goal',
                 detail: 'Normal Goal',
               })
-              
-              logger.info({ matchId: match.fixture.id, score: `${match.goals.home}-${match.goals.away}` }, '[LiveScores] Simulated goal scored!')
+
+              logger.info(
+                { matchId: match.fixture.id, score: `${match.goals.home}-${match.goals.away}` },
+                '[LiveScores] Simulated goal scored!',
+              )
             }
           }
         } else if (rand < 0.12) {
           // Increment yellow card
           const side = Math.random() < 0.5 ? 0 : 1
-          const cardsObj = stat.stats[side].statistics.find(s => s.type === 'Yellow Cards')
+          const cardsObj = stat.stats[side].statistics.find((s) => s.type === 'Yellow Cards')
           cardsObj.value = (cardsObj.value || 0) + 1
-          
+
           stat.events.push({
             time: { elapsed },
-            team: { id: match.teams[side === 0 ? 'home' : 'away'].id, name: match.teams[side === 0 ? 'home' : 'away'].name },
+            team: {
+              id: match.teams[side === 0 ? 'home' : 'away'].id,
+              name: match.teams[side === 0 ? 'home' : 'away'].name,
+            },
             player: { name: side === 0 ? 'Home Defender' : 'Away Defender' },
             type: 'Card',
             detail: 'Yellow Card',
@@ -204,14 +140,17 @@ function updateSimulationTick() {
  * @returns {Promise<boolean>} Success status
  */
 async function fetchApiFootball() {
-  logger.info('[LiveScores] Polling API-Football for live matches');
+  logger.info('[LiveScores] Polling API-Football for live matches')
   try {
-    const response = await fetch('https://v3.football.api-sports.io/fixtures?league=1&season=2026', {
-      headers: {
-        'x-apisports-key': API_FOOTBALL_KEY,
+    const response = await fetch(
+      'https://v3.football.api-sports.io/fixtures?league=1&season=2026',
+      {
+        headers: {
+          'x-apisports-key': API_FOOTBALL_KEY,
+        },
       },
-    })
-    
+    )
+
     if (response.status === 429) {
       throw new Error('API-Football rate limit/quota reached')
     }
@@ -227,10 +166,14 @@ async function fetchApiFootball() {
     if (data.response && Array.isArray(data.response)) {
       scoresCache = data.response
       lastUpdated = new Date()
-      
+
       // Prefetch statistics for active matches
       for (const match of scoresCache) {
-        if (match.fixture.status.short === '1H' || match.fixture.status.short === '2H' || match.fixture.status.short === 'HT') {
+        if (
+          match.fixture.status.short === '1H' ||
+          match.fixture.status.short === '2H' ||
+          match.fixture.status.short === 'HT'
+        ) {
           await fetchMatchStatsFromApiFootball(match.fixture.id)
         }
       }
@@ -244,23 +187,29 @@ async function fetchApiFootball() {
     }
     return false
   } catch (err) {
-    logger.warn({ err: err.message }, '[LiveScores] API-Football fetch failed, attempting fallback');
+    logger.warn({ err: err.message }, '[LiveScores] API-Football fetch failed, attempting fallback')
     return false
   }
 }
 
 /**
  * Fetch stats for a specific fixture from API-Football.
- * @param {number} fixtureId 
+ * @param {number} fixtureId
  */
 async function fetchMatchStatsFromApiFootball(fixtureId) {
   try {
-    const statsRes = await fetch(`https://v3.football.api-sports.io/fixtures/statistics?fixture=${fixtureId}`, {
-      headers: { 'x-apisports-key': API_FOOTBALL_KEY },
-    })
-    const eventsRes = await fetch(`https://v3.football.api-sports.io/fixtures/events?fixture=${fixtureId}`, {
-      headers: { 'x-apisports-key': API_FOOTBALL_KEY },
-    })
+    const statsRes = await fetch(
+      `https://v3.football.api-sports.io/fixtures/statistics?fixture=${fixtureId}`,
+      {
+        headers: { 'x-apisports-key': API_FOOTBALL_KEY },
+      },
+    )
+    const eventsRes = await fetch(
+      `https://v3.football.api-sports.io/fixtures/events?fixture=${fixtureId}`,
+      {
+        headers: { 'x-apisports-key': API_FOOTBALL_KEY },
+      },
+    )
 
     if (!statsRes.ok || !eventsRes.ok) return
 
@@ -282,14 +231,14 @@ async function fetchMatchStatsFromApiFootball(fixtureId) {
  * @returns {Promise<boolean>} Success status
  */
 async function fetchFootballData() {
-  logger.info('[LiveScores] Polling football-data.org for live matches (fallback)');
+  logger.info('[LiveScores] Polling football-data.org for live matches (fallback)')
   try {
     const response = await fetch('https://api.football-data.org/v4/competitions/WC/matches', {
       headers: {
         'X-Auth-Token': FOOTBALL_DATA_KEY,
       },
     })
-    
+
     if (!response.ok) {
       throw new Error(`football-data.org HTTP Error ${response.status}`)
     }
@@ -309,8 +258,16 @@ async function fetchFootballData() {
           venue: { name: m.venue || 'TBD Stadium', city: '' },
         },
         teams: {
-          home: { id: m.homeTeam.id, name: m.homeTeam.shortName || m.homeTeam.name, logo: m.homeTeam.crest },
-          away: { id: m.awayTeam.id, name: m.awayTeam.shortName || m.awayTeam.name, logo: m.awayTeam.crest },
+          home: {
+            id: m.homeTeam.id,
+            name: m.homeTeam.shortName || m.homeTeam.name,
+            logo: m.homeTeam.crest,
+          },
+          away: {
+            id: m.awayTeam.id,
+            name: m.awayTeam.shortName || m.awayTeam.name,
+            logo: m.awayTeam.crest,
+          },
         },
         goals: { home: m.score.fullTime.home, away: m.score.fullTime.away },
         score: {
@@ -330,7 +287,7 @@ async function fetchFootballData() {
     }
     return false
   } catch (err) {
-    logger.error({ err: err.message }, '[LiveScores] football-data.org fetch failed as well');
+    logger.error({ err: err.message }, '[LiveScores] football-data.org fetch failed as well')
     return false
   }
 }
@@ -346,10 +303,9 @@ function getNextIntervalDelay() {
     (m) =>
       m.fixture.status.short === '1H' ||
       m.fixture.status.short === '2H' ||
-      m.fixture.status.short === 'HT'
+      m.fixture.status.short === 'HT',
   )
-  // 90 seconds if live, 15 minutes otherwise
-  return hasLiveMatch ? 90000 : 15 * 60 * 1000
+  return hasLiveMatch ? POLL_INTERVAL_LIVE_MS : POLL_INTERVAL_INACTIVE_MS
 }
 
 /**
@@ -359,19 +315,18 @@ function getNextIntervalDelay() {
 async function pollCycle() {
   if (isMockMode()) {
     updateSimulationTick()
-    // In mock simulation, tick every 30 seconds for immediate UI responsiveness
-    pollTimeout = setTimeout(pollCycle, 30000)
+    pollTimeout = setTimeout(pollCycle, POLL_INTERVAL_MOCK_MS)
     return
   }
 
   // Attempt API-Football first, fallback to football-data.org
-  let success = await fetchApiFootball()
+  const success = await fetchApiFootball()
   if (!success && FOOTBALL_DATA_KEY) {
-    success = await fetchFootballData()
+    await fetchFootballData()
   }
 
   const nextDelay = getNextIntervalDelay()
-  logger.info({ nextDelayMs: nextDelay }, '[LiveScores] Scheduled next score poll');
+  logger.info({ nextDelayMs: nextDelay }, '[LiveScores] Scheduled next score poll')
   pollTimeout = setTimeout(pollCycle, nextDelay)
 }
 
@@ -380,13 +335,13 @@ async function pollCycle() {
  */
 export function startLiveScorePoll() {
   if (pollTimeout) return
-  logger.info('[LiveScores] Initializing live scores service');
-  
+  logger.info('[LiveScores] Initializing live scores service')
+
   // Set initial cache
   if (isMockMode()) {
     scoresCache = JSON.parse(JSON.stringify(MOCK_FIXTURES))
   }
-  
+
   pollCycle()
 }
 
@@ -397,7 +352,7 @@ export function stopLiveScorePoll() {
   if (pollTimeout) {
     clearTimeout(pollTimeout)
     pollTimeout = null
-    logger.info('[LiveScores] Stopped live scores scheduler');
+    logger.info('[LiveScores] Stopped live scores scheduler')
   }
 }
 
@@ -409,23 +364,23 @@ export async function getLiveScores() {
   return {
     fixtures: scoresCache,
     lastUpdated: lastUpdated ? lastUpdated.toISOString() : null,
-    stale: lastUpdated ? (Date.now() - lastUpdated.getTime() > 15 * 60 * 1000) : true,
+    stale: lastUpdated ? Date.now() - lastUpdated.getTime() > STALE_THRESHOLD_MS : true,
   }
 }
 
 /**
  * Returns cached statistics for a given match ID.
- * @param {number} fixtureId 
+ * @param {number} fixtureId
  * @returns {Promise<object>}
  */
 export async function getMatchStats(fixtureId) {
   const fid = parseInt(fixtureId, 10)
-  
+
   if (isMockMode()) {
     const stat = MOCK_STATS.get(fid)
     if (stat) return stat
     // Return empty placeholders if match starts but no stats created
-    const match = MOCK_FIXTURES.find(m => m.fixture.id === fid)
+    const match = MOCK_FIXTURES.find((m) => m.fixture.id === fid)
     if (match) {
       return {
         fixtureId: fid,

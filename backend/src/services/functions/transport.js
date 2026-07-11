@@ -7,12 +7,21 @@ const DATA_DIR = join(__dirname, '..', '..', 'data')
 
 const transportTool = {
   name: 'getTransportSchedule',
-  description: 'Get next departure times for shuttles, light rails, trains, and metro lines for a specific stadium venue.',
+  description:
+    'Get next departure times for shuttles, light rails, trains, and metro lines for a specific stadium venue.',
   parameters: {
     type: 'object',
     properties: {
-      venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
-      routeType: { type: 'string', description: 'Optional: filter by transport type (e.g., shuttle, metro, train, bus, streetcar)' },
+      venueId: {
+        type: 'string',
+        description:
+          'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)',
+      },
+      routeType: {
+        type: 'string',
+        description:
+          'Optional: filter by transport type (e.g., shuttle, metro, train, bus, streetcar)',
+      },
     },
     required: ['venueId'],
   },
@@ -21,7 +30,7 @@ const transportTool = {
 /**
  * Handles transport schedule tool call.
  * Uses transport_mock.json.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function transportHandler(args) {
@@ -36,7 +45,9 @@ async function transportHandler(args) {
     }
 
     if (routeType) {
-      const filtered = venueTransport.filter((t) => t.type.toLowerCase() === routeType.toLowerCase())
+      const filtered = venueTransport.filter(
+        (t) => t.type.toLowerCase() === routeType.toLowerCase(),
+      )
       return {
         venueId,
         departures: filtered,

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import neo4j from 'neo4j-driver'
 import { GoogleGenAI } from '@google/genai'
 import { logger } from '../utils/logger.js'
+import { cosineSimilarity, getDeterministicMockEmbedding } from '../utils/vectorMath.js'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const DATA_DIR = join(__dirname, '..', 'data')
@@ -13,6 +14,8 @@ const NEO4J_URI = process.env.NEO4J_URI
 const NEO4J_USER = process.env.NEO4J_USER || 'neo4j'
 const NEO4J_PASSWORD = process.env.NEO4J_PASSWORD
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434'
+const NEO4J_TIMEOUT_MS = 5000
+const OLLAMA_TIMEOUT_MS = 5000
 
 let aiClient = null
 if (GEMINI_API_KEY && GEMINI_API_KEY !== 'your_gemini_api_key_here') {
@@ -26,10 +29,15 @@ if (GEMINI_API_KEY && GEMINI_API_KEY !== 'your_gemini_api_key_here') {
 // Single driver instance reused across requests
 let neo4jDriver = null
 
-if (NEO4J_URI && NEO4J_URI !== 'your_neo4j_uri_here' && NEO4J_PASSWORD && NEO4J_PASSWORD !== 'your_neo4j_password_here') {
+if (
+  NEO4J_URI &&
+  NEO4J_URI !== 'your_neo4j_uri_here' &&
+  NEO4J_PASSWORD &&
+  NEO4J_PASSWORD !== 'your_neo4j_password_here'
+) {
   try {
     neo4jDriver = neo4j.driver(NEO4J_URI, neo4j.auth.basic(NEO4J_USER, NEO4J_PASSWORD), {
-      connectionTimeout: 5000, // 5 seconds timeout
+      connectionTimeout: NEO4J_TIMEOUT_MS,
       maxConnectionLifetime: 3 * 60 * 60 * 1000, // 3 hours
     })
     logger.info('[KnowledgeStore] Neo4j Driver initialized')
@@ -37,51 +45,15 @@ if (NEO4J_URI && NEO4J_URI !== 'your_neo4j_uri_here' && NEO4J_PASSWORD && NEO4J_
     logger.error({ err }, '[KnowledgeStore] Failed to initialize Neo4j driver')
   }
 } else {
-  logger.info('[KnowledgeStore] Neo4j credentials missing or placeholder, running in fallback-only mode')
-}
-
-/**
- * Computes cosine similarity (dot product) between two unit vectors.
- * @param {number[]} v1 
- * @param {number[]} v2 
- * @returns {number}
- */
-function cosineSimilarity(v1, v2) {
-  if (!v1 || !v2 || v1.length !== v2.length) return 0
-  let dotProduct = 0
-  for (let i = 0; i < v1.length; i++) {
-    dotProduct += v1[i] * v2[i]
-  }
-  return dotProduct
-}
-
-const EMBEDDING_DIM = 3072
-
-/**
- * Deterministic pseudo-random vector generator for fallback embedding queries
- * when both Gemini and Ollama are unavailable.
- * @param {string} text 
- * @returns {number[]}
- */
-function getDeterministicMockEmbedding(text) {
-  let hash = 0
-  for (let i = 0; i < text.length; i++) {
-    hash = text.charCodeAt(i) + ((hash << 5) - hash)
-  }
-  const vector = []
-  let currentSeed = hash
-  for (let i = 0; i < EMBEDDING_DIM; i++) {
-    currentSeed = (currentSeed * 9301 + 49297) % 233280
-    vector.push(currentSeed / 233280 - 0.5)
-  }
-  const magnitude = Math.sqrt(vector.reduce((sum, val) => sum + val * val, 0))
-  return vector.map((v) => v / (magnitude || 1))
+  logger.info(
+    '[KnowledgeStore] Neo4j credentials missing or placeholder, running in fallback-only mode',
+  )
 }
 
 /**
  * Perform vector search on the offline in-memory embedded chunks dataset.
- * @param {number[]} queryVector 
- * @param {number} topK 
+ * @param {number[]} queryVector
+ * @param {number} topK
  * @returns {Promise<Array<{text: string, source: string, score: number}>>}
  */
 async function searchFallbackMemory(queryVector, topK) {
@@ -106,7 +78,7 @@ async function searchFallbackMemory(queryVector, topK) {
 
 /**
  * Get embedding vector via local Ollama qwen3-embedding model.
- * @param {string} text 
+ * @param {string} text
  * @returns {Promise<number[]|null>}
  */
 async function getOllamaEmbedding(text) {
@@ -115,7 +87,7 @@ async function getOllamaEmbedding(text) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'qwen3-embedding:0.6b', input: [text] }),
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(OLLAMA_TIMEOUT_MS),
     })
     if (!resp.ok) return null
     const data = await resp.json()
@@ -128,8 +100,8 @@ async function getOllamaEmbedding(text) {
 /**
  * Search the grounded knowledge base for relevant chunks.
  * Integrates Ollama / Gemini embeddings, Neo4j Vector search, and local in-memory fallback.
- * @param {string} queryText 
- * @param {number} [topK] 
+ * @param {string} queryText
+ * @param {number} [topK]
  * @returns {Promise<Array<{text: string, source: string, score: number, sourceStore: string}>>}
  */
 export async function searchKnowledge(queryText, topK = 3) {
@@ -183,7 +155,7 @@ export async function searchKnowledge(queryText, topK = 3) {
           topK: neo4j.int(topK),
         })
         records = result.records
-      } catch (syntaxErr) {
+      } catch {
         // Older Aura instance: fall back to the procedure-based vector query
         logger.info('[KnowledgeStore] New SEARCH clause failed, trying legacy queryNodes procedure')
         const legacyQuery = `
@@ -208,7 +180,10 @@ export async function searchKnowledge(queryText, topK = 3) {
       logger.info({ count: results.length }, '[KnowledgeStore] Search completed via Neo4j')
       return results
     } catch (err) {
-      logger.warn({ err: err.message }, '[KnowledgeStore] Neo4j query failed, degrading to in-memory fallback')
+      logger.warn(
+        { err: err.message },
+        '[KnowledgeStore] Neo4j query failed, degrading to in-memory fallback',
+      )
     } finally {
       if (session) {
         await session.close()
@@ -218,7 +193,10 @@ export async function searchKnowledge(queryText, topK = 3) {
 
   // 3. Fallback path (in-memory similarity search)
   const fallbackResults = await searchFallbackMemory(queryVector, topK)
-  logger.info({ count: fallbackResults.length }, '[KnowledgeStore] Search completed via local in-memory fallback')
+  logger.info(
+    { count: fallbackResults.length },
+    '[KnowledgeStore] Search completed via local in-memory fallback',
+  )
   return fallbackResults.map((r) => ({ ...r, sourceStore: 'fallback' }))
 }
 

@@ -4,6 +4,10 @@ import rateLimit from 'express-rate-limit'
 
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173'
 
+/**
+ * Apply security middleware (Helmet, CORS, rate limiting) to the Express app.
+ * @param {import('express').Express} app
+ */
 function securityMiddleware(app) {
   app.use(
     helmet({
@@ -19,17 +23,15 @@ function securityMiddleware(app) {
     }),
   )
 
-  const allowedOrigins = [
-    'http://localhost:5173',
-    'http://localhost:3000',
-    process.env.FRONTEND_ORIGIN
-  ].filter(Boolean)
+  const allowedOrigins = ['http://localhost:5173', 'http://localhost:3000', FRONTEND_ORIGIN].filter(
+    Boolean,
+  )
 
   app.use(
     cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true)
-        const isAllowed = allowedOrigins.some(o => o === origin) || origin.endsWith('.vercel.app')
+        const isAllowed = allowedOrigins.some((o) => o === origin) || origin.endsWith('.vercel.app')
         if (isAllowed) {
           callback(null, true)
         } else {
@@ -47,7 +49,9 @@ function securityMiddleware(app) {
     limit: 20,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' } },
+    message: {
+      error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' },
+    },
   })
 
   const liveScoresLimiter = rateLimit({
@@ -55,7 +59,9 @@ function securityMiddleware(app) {
     limit: 30,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' } },
+    message: {
+      error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' },
+    },
   })
 
   app.use('/api/chat', chatLimiter)

@@ -2,10 +2,42 @@
   "venues": {
     "toronto": {
       "gates": [
-        { "id": "toronto-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["101", "102", "103"], "parkingNear": "P1", "accessible": true },
-        { "id": "toronto-gate-b", "name": "Gate B", "open": true, "entryType": "general", "zones": ["104", "105", "106"], "parkingNear": "P2", "accessible": true },
-        { "id": "toronto-gate-c", "name": "Gate C", "open": true, "entryType": "vip", "zones": ["VIP-North", "VIP-South"], "parkingNear": "P_VIP", "accessible": true },
-        { "id": "toronto-gate-d", "name": "Gate D", "open": false, "entryType": "staff", "zones": ["Media"], "parkingNear": "P_Staff", "accessible": false }
+        {
+          "id": "toronto-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["101", "102", "103"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "toronto-gate-b",
+          "name": "Gate B",
+          "open": true,
+          "entryType": "general",
+          "zones": ["104", "105", "106"],
+          "parkingNear": "P2",
+          "accessible": true
+        },
+        {
+          "id": "toronto-gate-c",
+          "name": "Gate C",
+          "open": true,
+          "entryType": "vip",
+          "zones": ["VIP-North", "VIP-South"],
+          "parkingNear": "P_VIP",
+          "accessible": true
+        },
+        {
+          "id": "toronto-gate-d",
+          "name": "Gate D",
+          "open": false,
+          "entryType": "staff",
+          "zones": ["Media"],
+          "parkingNear": "P_Staff",
+          "accessible": false
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "North Parking (P1)", "accessible": true, "capacity": 500 },
@@ -14,16 +46,55 @@
         { "id": "P_Staff", "name": "Staff Lot", "accessible": false, "capacity": 50 }
       ],
       "accessibleRoutes": [
-        { "from": "North Parking (P1)", "to": "Gate A", "distance_m": 120, "instructions": "Take the step-free concrete walkway straight to Gate A. Automatic doors at entry." },
-        { "from": "South Parking (P2)", "to": "Gate B", "distance_m": 180, "instructions": "Use the south ramp, follow signs to Gate B. Tactile paving installed." },
-        { "from": "Gate A", "to": "Section 101", "distance_m": 45, "instructions": "Enter through Gate A, take elevator E1 on the left to Level 1. Section 101 is directly opposite." }
+        {
+          "from": "North Parking (P1)",
+          "to": "Gate A",
+          "distance_m": 120,
+          "instructions": "Take the step-free concrete walkway straight to Gate A. Automatic doors at entry."
+        },
+        {
+          "from": "South Parking (P2)",
+          "to": "Gate B",
+          "distance_m": 180,
+          "instructions": "Use the south ramp, follow signs to Gate B. Tactile paving installed."
+        },
+        {
+          "from": "Gate A",
+          "to": "Section 101",
+          "distance_m": 45,
+          "instructions": "Enter through Gate A, take elevator E1 on the left to Level 1. Section 101 is directly opposite."
+        }
       ]
     },
     "vancouver": {
       "gates": [
-        { "id": "vancouver-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["201", "202", "203"], "parkingNear": "P1", "accessible": true },
-        { "id": "vancouver-gate-b", "name": "Gate B", "open": true, "entryType": "general", "zones": ["204", "205", "206"], "parkingNear": "P2", "accessible": true },
-        { "id": "vancouver-gate-c", "name": "Gate C", "open": true, "entryType": "vip", "zones": ["Suites-Level-3"], "parkingNear": "P_VIP", "accessible": true }
+        {
+          "id": "vancouver-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["201", "202", "203"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "vancouver-gate-b",
+          "name": "Gate B",
+          "open": true,
+          "entryType": "general",
+          "zones": ["204", "205", "206"],
+          "parkingNear": "P2",
+          "accessible": true
+        },
+        {
+          "id": "vancouver-gate-c",
+          "name": "Gate C",
+          "open": true,
+          "entryType": "vip",
+          "zones": ["Suites-Level-3"],
+          "parkingNear": "P_VIP",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "West Garage", "accessible": true, "capacity": 800 },
@@ -31,15 +102,49 @@
         { "id": "P_VIP", "name": "Underground VIP", "accessible": true, "capacity": 150 }
       ],
       "accessibleRoutes": [
-        { "from": "West Garage", "to": "Gate A", "distance_m": 100, "instructions": "Elevator in garage to Level G, then direct step-free entry to Gate A." },
-        { "from": "Gate A", "to": "Section 201", "distance_m": 60, "instructions": "Enter Gate A, take escalator or elevator E2 to Level 2. Follow signs to Section 201." }
+        {
+          "from": "West Garage",
+          "to": "Gate A",
+          "distance_m": 100,
+          "instructions": "Elevator in garage to Level G, then direct step-free entry to Gate A."
+        },
+        {
+          "from": "Gate A",
+          "to": "Section 201",
+          "distance_m": 60,
+          "instructions": "Enter Gate A, take escalator or elevator E2 to Level 2. Follow signs to Section 201."
+        }
       ]
     },
     "mexico-city": {
       "gates": [
-        { "id": "mexico-gate-a", "name": "Gate A (Main)", "open": true, "entryType": "general", "zones": ["Lower-East", "Upper-East"], "parkingNear": "P1", "accessible": true },
-        { "id": "mexico-gate-b", "name": "Gate B", "open": true, "entryType": "general", "zones": ["Lower-West", "Upper-West"], "parkingNear": "P2", "accessible": true },
-        { "id": "mexico-gate-c", "name": "Gate C (VIP)", "open": true, "entryType": "vip", "zones": ["Palcos"], "parkingNear": "P_VIP", "accessible": true }
+        {
+          "id": "mexico-gate-a",
+          "name": "Gate A (Main)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["Lower-East", "Upper-East"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "mexico-gate-b",
+          "name": "Gate B",
+          "open": true,
+          "entryType": "general",
+          "zones": ["Lower-West", "Upper-West"],
+          "parkingNear": "P2",
+          "accessible": true
+        },
+        {
+          "id": "mexico-gate-c",
+          "name": "Gate C (VIP)",
+          "open": true,
+          "entryType": "vip",
+          "zones": ["Palcos"],
+          "parkingNear": "P_VIP",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Estacionamiento General 1", "accessible": true, "capacity": 1200 },
@@ -47,41 +152,117 @@
         { "id": "P_VIP", "name": "Estacionamiento VIP", "accessible": true, "capacity": 300 }
       ],
       "accessibleRoutes": [
-        { "from": "Estacionamiento General 1", "to": "Gate A (Main)", "distance_m": 250, "instructions": "Walk along the main pedestrian plaza. Accessible ramps are located on the far right." },
-        { "from": "Gate A (Main)", "to": "Lower-East", "distance_m": 80, "instructions": "Enter Gate A, head straight through the concourse. ADA ramp leads down to Lower-East seating." }
+        {
+          "from": "Estacionamiento General 1",
+          "to": "Gate A (Main)",
+          "distance_m": 250,
+          "instructions": "Walk along the main pedestrian plaza. Accessible ramps are located on the far right."
+        },
+        {
+          "from": "Gate A (Main)",
+          "to": "Lower-East",
+          "distance_m": 80,
+          "instructions": "Enter Gate A, head straight through the concourse. ADA ramp leads down to Lower-East seating."
+        }
       ]
     },
     "monterrey": {
       "gates": [
-        { "id": "monterrey-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["101", "102"], "parkingNear": "P1", "accessible": true },
-        { "id": "monterrey-gate-b", "name": "Gate B", "open": true, "entryType": "general", "zones": ["103", "104"], "parkingNear": "P2", "accessible": true }
+        {
+          "id": "monterrey-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["101", "102"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "monterrey-gate-b",
+          "name": "Gate B",
+          "open": true,
+          "entryType": "general",
+          "zones": ["103", "104"],
+          "parkingNear": "P2",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Lot A", "accessible": true, "capacity": 500 },
         { "id": "P2", "name": "Lot B", "accessible": true, "capacity": 500 }
       ],
       "accessibleRoutes": [
-        { "from": "Lot A", "to": "Gate A", "distance_m": 150, "instructions": "Follow the step-free perimeter path." }
+        {
+          "from": "Lot A",
+          "to": "Gate A",
+          "distance_m": 150,
+          "instructions": "Follow the step-free perimeter path."
+        }
       ]
     },
     "guadalajara": {
       "gates": [
-        { "id": "guadalajara-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["A1", "A2"], "parkingNear": "P1", "accessible": true },
-        { "id": "guadalajara-gate-b", "name": "Gate B", "open": true, "entryType": "general", "zones": ["B1", "B2"], "parkingNear": "P2", "accessible": true }
+        {
+          "id": "guadalajara-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["A1", "A2"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "guadalajara-gate-b",
+          "name": "Gate B",
+          "open": true,
+          "entryType": "general",
+          "zones": ["B1", "B2"],
+          "parkingNear": "P2",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Estacionamiento Norte", "accessible": true, "capacity": 600 },
         { "id": "P2", "name": "Estacionamiento Sur", "accessible": true, "capacity": 600 }
       ],
       "accessibleRoutes": [
-        { "from": "Estacionamiento Norte", "to": "Gate A", "distance_m": 160, "instructions": "Follow path through the gardens, step-free access." }
+        {
+          "from": "Estacionamiento Norte",
+          "to": "Gate A",
+          "distance_m": 160,
+          "instructions": "Follow path through the gardens, step-free access."
+        }
       ]
     },
     "new-york-nj": {
       "gates": [
-        { "id": "nynj-gate-a", "name": "Gate A (Verizon)", "open": true, "entryType": "general", "zones": ["100-Level", "200-Level"], "parkingNear": "P1", "accessible": true },
-        { "id": "nynj-gate-b", "name": "Gate B (Pepsi)", "open": true, "entryType": "general", "zones": ["300-Level"], "parkingNear": "P2", "accessible": true },
-        { "id": "nynj-gate-c", "name": "Gate C (VIP)", "open": true, "entryType": "vip", "zones": ["Club-Suites"], "parkingNear": "P_VIP", "accessible": true }
+        {
+          "id": "nynj-gate-a",
+          "name": "Gate A (Verizon)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level", "200-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "nynj-gate-b",
+          "name": "Gate B (Pepsi)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["300-Level"],
+          "parkingNear": "P2",
+          "accessible": true
+        },
+        {
+          "id": "nynj-gate-c",
+          "name": "Gate C (VIP)",
+          "open": true,
+          "entryType": "vip",
+          "zones": ["Club-Suites"],
+          "parkingNear": "P_VIP",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Gold Lot P1", "accessible": true, "capacity": 1500 },
@@ -89,15 +270,49 @@
         { "id": "P_VIP", "name": "Platinum Lot VIP", "accessible": true, "capacity": 400 }
       ],
       "accessibleRoutes": [
-        { "from": "Gold Lot P1", "to": "Gate A (Verizon)", "distance_m": 200, "instructions": "Step-free path crossing under the service road. Traffic marshals present." },
-        { "from": "Gate A (Verizon)", "to": "100-Level", "distance_m": 50, "instructions": "Enter Gate A, take elevators 1-4 directly to Level 1 concourse." }
+        {
+          "from": "Gold Lot P1",
+          "to": "Gate A (Verizon)",
+          "distance_m": 200,
+          "instructions": "Step-free path crossing under the service road. Traffic marshals present."
+        },
+        {
+          "from": "Gate A (Verizon)",
+          "to": "100-Level",
+          "distance_m": 50,
+          "instructions": "Enter Gate A, take elevators 1-4 directly to Level 1 concourse."
+        }
       ]
     },
     "los-angeles": {
       "gates": [
-        { "id": "la-gate-a", "name": "Gate A (Entry 1)", "open": true, "entryType": "general", "zones": ["100s", "200s"], "parkingNear": "P1", "accessible": true },
-        { "id": "la-gate-b", "name": "Gate B (Entry 5)", "open": true, "entryType": "general", "zones": ["300s", "400s"], "parkingNear": "P2", "accessible": true },
-        { "id": "la-gate-c", "name": "Gate C (VIP)", "open": true, "entryType": "vip", "zones": ["VIP-Club"], "parkingNear": "P_VIP", "accessible": true }
+        {
+          "id": "la-gate-a",
+          "name": "Gate A (Entry 1)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100s", "200s"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "la-gate-b",
+          "name": "Gate B (Entry 5)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["300s", "400s"],
+          "parkingNear": "P2",
+          "accessible": true
+        },
+        {
+          "id": "la-gate-c",
+          "name": "Gate C (VIP)",
+          "open": true,
+          "entryType": "vip",
+          "zones": ["VIP-Club"],
+          "parkingNear": "P_VIP",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Lot H", "accessible": true, "capacity": 1000 },
@@ -105,109 +320,230 @@
         { "id": "P_VIP", "name": "VIP Lot VIP", "accessible": true, "capacity": 200 }
       ],
       "accessibleRoutes": [
-        { "from": "Lot H", "to": "Gate A (Entry 1)", "distance_m": 150, "instructions": "Follow the walk of fame, fully wheelchair-accessible with ramps." },
-        { "from": "Gate A (Entry 1)", "to": "100s", "distance_m": 90, "instructions": "Take the central stadium escalator (wheelchair lift nearby) down to the lower bowl." }
+        {
+          "from": "Lot H",
+          "to": "Gate A (Entry 1)",
+          "distance_m": 150,
+          "instructions": "Follow the walk of fame, fully wheelchair-accessible with ramps."
+        },
+        {
+          "from": "Gate A (Entry 1)",
+          "to": "100s",
+          "distance_m": 90,
+          "instructions": "Take the central stadium escalator (wheelchair lift nearby) down to the lower bowl."
+        }
       ]
     },
     "dallas": {
       "gates": [
-        { "id": "dallas-gate-a", "name": "Gate A (Miller Lite)", "open": true, "entryType": "general", "zones": ["100-Level", "200-Level"], "parkingNear": "P1", "accessible": true },
-        { "id": "dallas-gate-b", "name": "Gate B (AT&T Plaza)", "open": true, "entryType": "general", "zones": ["300-Level", "400-Level"], "parkingNear": "P2", "accessible": true }
+        {
+          "id": "dallas-gate-a",
+          "name": "Gate A (Miller Lite)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level", "200-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        },
+        {
+          "id": "dallas-gate-b",
+          "name": "Gate B (AT&T Plaza)",
+          "open": true,
+          "entryType": "general",
+          "zones": ["300-Level", "400-Level"],
+          "parkingNear": "P2",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "Lot 4", "accessible": true, "capacity": 1200 },
         { "id": "P2", "name": "Lot 10", "accessible": true, "capacity": 1000 }
       ],
       "accessibleRoutes": [
-        { "from": "Lot 4", "to": "Gate A (Miller Lite)", "distance_m": 180, "instructions": "Cross at designated pedestrian crossing. Walkways are step-free and ramped." }
+        {
+          "from": "Lot 4",
+          "to": "Gate A (Miller Lite)",
+          "distance_m": 180,
+          "instructions": "Cross at designated pedestrian crossing. Walkways are step-free and ramped."
+        }
       ]
     },
     "houston": {
       "gates": [
-        { "id": "houston-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "houston-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Red Lot", "accessible": true, "capacity": 1000 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Red Lot", "accessible": true, "capacity": 1000 }],
       "accessibleRoutes": [
-        { "from": "Red Lot", "to": "Gate A", "distance_m": 120, "instructions": "Take path along the north side, step-free." }
+        {
+          "from": "Red Lot",
+          "to": "Gate A",
+          "distance_m": 120,
+          "instructions": "Take path along the north side, step-free."
+        }
       ]
     },
     "atlanta": {
       "gates": [
-        { "id": "atlanta-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "atlanta-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Red Deck", "accessible": true, "capacity": 900 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Red Deck", "accessible": true, "capacity": 900 }],
       "accessibleRoutes": [
-        { "from": "Red Deck", "to": "Gate A", "distance_m": 110, "instructions": "Take garage elevator to Level 1, head east to Gate A." }
+        {
+          "from": "Red Deck",
+          "to": "Gate A",
+          "distance_m": 110,
+          "instructions": "Take garage elevator to Level 1, head east to Gate A."
+        }
       ]
     },
     "san-francisco": {
       "gates": [
-        { "id": "sf-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "sf-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Red Lot 1", "accessible": true, "capacity": 1500 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Red Lot 1", "accessible": true, "capacity": 1500 }],
       "accessibleRoutes": [
-        { "from": "Red Lot 1", "to": "Gate A", "distance_m": 220, "instructions": "Walkway has low-grade ramps, suitable for wheelchairs." }
+        {
+          "from": "Red Lot 1",
+          "to": "Gate A",
+          "distance_m": 220,
+          "instructions": "Walkway has low-grade ramps, suitable for wheelchairs."
+        }
       ]
     },
     "boston": {
       "gates": [
-        { "id": "boston-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "boston-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Lot P1", "accessible": true, "capacity": 1100 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Lot P1", "accessible": true, "capacity": 1100 }],
       "accessibleRoutes": [
-        { "from": "Lot P1", "to": "Gate A", "distance_m": 170, "instructions": "Step-free path along Gillette Stadium plaza." }
+        {
+          "from": "Lot P1",
+          "to": "Gate A",
+          "distance_m": 170,
+          "instructions": "Step-free path along Gillette Stadium plaza."
+        }
       ]
     },
     "miami": {
       "gates": [
-        { "id": "miami-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "miami-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
       "parkingLots": [
         { "id": "P1", "name": "East Plaza Lot", "accessible": true, "capacity": 1200 }
       ],
       "accessibleRoutes": [
-        { "from": "East Plaza Lot", "to": "Gate A", "distance_m": 130, "instructions": "Step-free concrete plaza pathway." }
+        {
+          "from": "East Plaza Lot",
+          "to": "Gate A",
+          "distance_m": 130,
+          "instructions": "Step-free concrete plaza pathway."
+        }
       ]
     },
     "philadelphia": {
       "gates": [
-        { "id": "philly-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "philly-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Lot K", "accessible": true, "capacity": 800 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Lot K", "accessible": true, "capacity": 800 }],
       "accessibleRoutes": [
-        { "from": "Lot K", "to": "Gate A", "distance_m": 140, "instructions": "Follow sidewalk along Pattison Ave, step-free." }
+        {
+          "from": "Lot K",
+          "to": "Gate A",
+          "distance_m": 140,
+          "instructions": "Follow sidewalk along Pattison Ave, step-free."
+        }
       ]
     },
     "seattle": {
       "gates": [
-        { "id": "seattle-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "seattle-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "North Lot", "accessible": true, "capacity": 500 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "North Lot", "accessible": true, "capacity": 500 }],
       "accessibleRoutes": [
-        { "from": "North Lot", "to": "Gate A", "distance_m": 90, "instructions": "Step-free ramp entry to Gate A." }
+        {
+          "from": "North Lot",
+          "to": "Gate A",
+          "distance_m": 90,
+          "instructions": "Step-free ramp entry to Gate A."
+        }
       ]
     },
     "kansas-city": {
       "gates": [
-        { "id": "kc-gate-a", "name": "Gate A", "open": true, "entryType": "general", "zones": ["100-Level"], "parkingNear": "P1", "accessible": true }
+        {
+          "id": "kc-gate-a",
+          "name": "Gate A",
+          "open": true,
+          "entryType": "general",
+          "zones": ["100-Level"],
+          "parkingNear": "P1",
+          "accessible": true
+        }
       ],
-      "parkingLots": [
-        { "id": "P1", "name": "Lot M", "accessible": true, "capacity": 1000 }
-      ],
+      "parkingLots": [{ "id": "P1", "name": "Lot M", "accessible": true, "capacity": 1000 }],
       "accessibleRoutes": [
-        { "from": "Lot M", "to": "Gate A", "distance_m": 200, "instructions": "Wide asphalt walkway with gentle slopes." }
+        {
+          "from": "Lot M",
+          "to": "Gate A",
+          "distance_m": 200,
+          "instructions": "Wide asphalt walkway with gentle slopes."
+        }
       ]
     }
   }

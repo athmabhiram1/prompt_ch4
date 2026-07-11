@@ -1,5 +1,3 @@
-import React from 'react'
-
 const GATES = [
   {
     code: 'GATE A',
@@ -64,38 +62,51 @@ export default function GateSections({ onGateSelect }) {
     <div className="w-full relative mt-8 z-10">
       {/* Stadium Roofline Curve Divider */}
       <div className="w-full h-16 pointer-events-none relative overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" className="w-full h-full absolute bottom-0 left-0" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path 
-            d="M0,80 C360,20 1080,20 1440,80 L1440,80 L0,80 Z" 
-            fill="#111412" 
-          />
+        <svg
+          viewBox="0 0 1440 80"
+          className="w-full h-full absolute bottom-0 left-0"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M0,80 C360,20 1080,20 1440,80 L1440,80 L0,80 Z" fill="#111412" />
         </svg>
       </div>
 
       <div className="flex items-center justify-center gap-4 py-8 w-full max-w-container-max mx-auto px-4 md:px-8">
         <span className="flex-1 h-[1px] bg-outline-variant/30" />
-        <span className="font-stats-sm text-stats-sm text-on-surface-variant/80 tracking-widest uppercase">Stadium Cores</span>
+        <span className="font-stats-sm text-stats-sm text-on-surface-variant/80 tracking-widest uppercase">
+          Stadium Cores
+        </span>
         <span className="flex-1 h-[1px] bg-outline-variant/30" />
       </div>
 
-      <section className="w-full max-w-container-max mx-auto px-4 md:px-8 pb-16" aria-label="Stadium Information Gates">
+      <section
+        className="w-full max-w-container-max mx-auto px-4 md:px-8 pb-16"
+        aria-label="Stadium Information Gates"
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {GATES.map((gate) => (
-            <div 
-              key={gate.code} 
+            <div
+              key={gate.code}
               className={`glass-panel border-t-4 rounded-b-xl p-6 flex flex-col justify-between transition-all duration-300 ${gate.accentClass}`}
             >
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="font-display-hero text-headline-md text-primary">{gate.code}</span>
+                  <span className="font-display-hero text-headline-md text-primary">
+                    {gate.code}
+                  </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed" />
                 </div>
-                
-                <h3 className="font-headline-md text-headline-md text-primary uppercase mb-2">{gate.title}</h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">{gate.desc}</p>
+
+                <h3 className="font-headline-md text-headline-md text-primary uppercase mb-2">
+                  {gate.title}
+                </h3>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+                  {gate.desc}
+                </p>
               </div>
-              
-              <button 
+
+              <button
                 className="w-full bg-surface-container-high/50 hover:bg-surface-bright border border-outline-variant/30 font-stats-sm text-stats-sm text-primary py-2 px-4 rounded transition-all flex items-center justify-between"
                 onClick={() => onGateSelect(gate.title)}
                 aria-label={`Ask a question about ${gate.title}`}

@@ -2,13 +2,24 @@ import { getVenueCrowdState } from './crowdSimulator.js'
 
 const crowdTool = {
   name: 'getCrowdDensity',
-  description: 'Get the current or predicted crowd density at stadium gates, queue lengths, and wait times, with recommended alternatives.',
+  description:
+    'Get the current or predicted crowd density at stadium gates, queue lengths, and wait times, with recommended alternatives.',
   parameters: {
     type: 'object',
     properties: {
-      venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
-      gateId: { type: 'string', description: 'Optional: specific gate ID to check (e.g., toronto-gate-a)' },
-      minutesAhead: { type: 'number', description: 'Optional: number of minutes in the future to predict crowd conditions.' },
+      venueId: {
+        type: 'string',
+        description:
+          'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)',
+      },
+      gateId: {
+        type: 'string',
+        description: 'Optional: specific gate ID to check (e.g., toronto-gate-a)',
+      },
+      minutesAhead: {
+        type: 'number',
+        description: 'Optional: number of minutes in the future to predict crowd conditions.',
+      },
     },
     required: ['venueId'],
   },
@@ -16,7 +27,7 @@ const crowdTool = {
 
 /**
  * Handles the getCrowdDensity tool call.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function crowdHandler(args) {
@@ -34,7 +45,7 @@ async function crowdHandler(args) {
 
       // Suggest alternate gate if density is not low
       const alternates = crowdState.gates.filter(
-        (g) => g.id.toLowerCase() !== gateId.toLowerCase() && g.status === 'open'
+        (g) => g.id.toLowerCase() !== gateId.toLowerCase() && g.status === 'open',
       )
       // Sort by wait time
       alternates.sort((a, b) => parseInt(a.waitTime) - parseInt(b.waitTime))

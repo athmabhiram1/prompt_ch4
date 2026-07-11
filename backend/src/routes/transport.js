@@ -31,7 +31,7 @@ router.get('/:stop', async (req, res, next) => {
         (d) =>
           d.stopName.toLowerCase().includes(stopParam) ||
           stopParam.includes(d.stopName.toLowerCase()) ||
-          d.route.toLowerCase().includes(stopParam)
+          d.route.toLowerCase().includes(stopParam),
       )
       if (matched.length > 0) {
         foundDepartures = foundDepartures.concat(matched)
@@ -42,7 +42,9 @@ router.get('/:stop', async (req, res, next) => {
     }
 
     if (foundDepartures.length === 0) {
-      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Transport stop or route not found' } })
+      return res
+        .status(404)
+        .json({ error: { code: 'NOT_FOUND', message: 'Transport stop or route not found' } })
     }
 
     res.json({ stop: matchedStopName || req.params.stop, departures: foundDepartures })

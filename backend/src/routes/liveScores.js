@@ -36,7 +36,7 @@ router.get('/:fixtureId/stats', async (req, res, next) => {
 
     const { fixtureId } = parsed.data
     const stats = await getMatchStats(fixtureId)
-    
+
     if (stats.error) {
       return res.status(404).json({
         error: { code: 'NOT_FOUND', message: stats.error },

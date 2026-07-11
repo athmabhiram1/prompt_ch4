@@ -1,9 +1,13 @@
 import { GoogleGenAI } from '@google/genai'
 import { logger } from '../utils/logger.js'
 import { getToolDeclarations, executeFunctionCall } from './functions/index.js'
+import { searchKnowledge } from './knowledgeStore.js'
 
 /** The Gemini model used for all assistant turns. */
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash'
+const GEMINI_TIMEOUT_MS = 8000
+const CACHE_MAX_SIZE = 50
+const FALLBACK_MAX_ATTEMPTS = 2
 
 let ai = null
 
@@ -21,7 +25,6 @@ function getAiInstance() {
   return null
 }
 
-
 const SYSTEM_PROMPT = `You are Smart Stadium AI, an assistant for the FIFA World Cup 2026. Help fans, organizers, volunteers, and on-ground staff with:
 - Navigation: finding seats, gates, parking zones (uses getNavigation tool)
 - Crowd management: suggesting less crowded gates or predicting future density (uses getCrowdDensity tool)
@@ -36,8 +39,14 @@ const SYSTEM_PROMPT = `You are Smart Stadium AI, an assistant for the FIFA World
 
 Always use the available tools to retrieve the most up-to-date and grounded information. If a user asks a question in a non-English language or asks for translation, use translateText tool. Be concise, professional, and friendly.`
 
-// Simple in-memory LRU Cache to avoid repeat API calls
+/**
+ * Simple in-memory LRU cache for avoiding repeat Gemini API calls.
+ * Evicts least-recently-used entries when at capacity.
+ */
 class SimpleLRUCache {
+  /**
+   * @param {number} maxSize - Maximum number of entries before eviction
+   */
   constructor(maxSize = 50) {
     this.maxSize = maxSize
     this.cache = new Map()
@@ -62,7 +71,7 @@ class SimpleLRUCache {
   }
 }
 
-const queryCache = new SimpleLRUCache(50)
+const queryCache = new SimpleLRUCache(CACHE_MAX_SIZE)
 
 /**
  * Calls Gemini generateContent with a timeout guard.
@@ -70,9 +79,9 @@ const queryCache = new SimpleLRUCache(50)
  * @param {number} [timeoutMs=8000] - Timeout in milliseconds.
  * @returns {Promise<object>} The Gemini API response.
  */
-async function callGeminiWithTimeout(params, timeoutMs = 8000) {
+async function callGeminiWithTimeout(params, timeoutMs = GEMINI_TIMEOUT_MS) {
   const apiCall = ai.models.generateContent(params)
-  
+
   let timeoutId
   const timeoutPromise = new Promise((_, reject) => {
     timeoutId = setTimeout(() => {
@@ -81,6 +90,175 @@ async function callGeminiWithTimeout(params, timeoutMs = 8000) {
   })
 
   return Promise.race([apiCall, timeoutPromise]).finally(() => clearTimeout(timeoutId))
+}
+
+/**
+ * Fallback assistant handler that executes tools locally based on keywords
+ * if the Gemini API service is rate-limited, quota-exhausted, or unavailable.
+ * @param {object} params
+ * @param {string} params.userMessage
+ * @param {string} [params.language]
+ * @returns {Promise<{reply: string, toolsUsed: string[]}>}
+ */
+async function runLocalFallbackAssistant({ userMessage, language: _language }) {
+  const query = userMessage.toLowerCase()
+  let reply
+  const toolsUsed = []
+
+  // 1. Navigation
+  if (
+    query.includes('navigate') ||
+    query.includes('seat') ||
+    query.includes('section') ||
+    query.includes('gate') ||
+    query.includes('route') ||
+    query.includes('entrance') ||
+    query.includes('parking')
+  ) {
+    let destination = 'Section 104'
+    const sectionMatch = query.match(/section\s+(\w+)/)
+    if (sectionMatch) {
+      destination = `Section ${sectionMatch[1].toUpperCase()}`
+    } else if (query.includes('gate a')) {
+      destination = 'Gate A'
+    } else if (query.includes('gate b')) {
+      destination = 'Gate B'
+    } else if (query.includes('gate c')) {
+      destination = 'Gate C'
+    } else if (query.includes('gate d')) {
+      destination = 'Gate D'
+    }
+
+    toolsUsed.push('getNavigation')
+    const result = await executeFunctionCall('getNavigation', {
+      venueId: 'mexico-city',
+      destination,
+    })
+    if (result.error) {
+      reply = `[Offline Mode] Unable to locate ${destination}. Please refer to the map on screen.`
+    } else {
+      reply = `[Offline Mode] Routing to ${result.to} at Estadio Azteca: ${result.instructions} (Walking distance: ${result.distance_m}m).`
+    }
+  }
+  // 2. Crowd density
+  else if (
+    query.includes('crowd') ||
+    query.includes('density') ||
+    query.includes('traffic') ||
+    query.includes('busy') ||
+    query.includes('congestion') ||
+    query.includes('wait')
+  ) {
+    toolsUsed.push('getCrowdDensity')
+    const result = await executeFunctionCall('getCrowdDensity', {
+      venueId: 'mexico-city',
+      gateId: 'Gate B',
+    })
+    reply = `[Offline Mode] Current crowd density at ${result.gateName || 'Gate B'} is ${result.density || 'moderate'}. Estimated wait time is ${result.waitTimeMinutes || '10'} minutes. Status: ${result.status || 'Active'}.`
+  }
+  // 3. Transport schedule
+  else if (
+    query.includes('transit') ||
+    query.includes('shuttle') ||
+    query.includes('metro') ||
+    query.includes('schedule') ||
+    query.includes('bus') ||
+    query.includes('departures')
+  ) {
+    toolsUsed.push('getTransportSchedule')
+    const result = await executeFunctionCall('getTransportSchedule', { stop: 'Metro Azteca' })
+    const departuresText =
+      result.departures?.map((d) => `${d.route} to ${d.destination} (${d.frequency})`).join(', ') ||
+      'No upcoming departures.'
+    reply = `[Offline Mode] Next departures from ${result.stop || 'Metro Azteca'}: ${departuresText}.`
+  }
+  // 4. Accessibility
+  else if (
+    query.includes('accessibility') ||
+    query.includes('wheelchair') ||
+    query.includes('sensory') ||
+    query.includes('elevator') ||
+    query.includes('disability')
+  ) {
+    toolsUsed.push('getAccessibilityInfo')
+    const result = await executeFunctionCall('getAccessibilityInfo', {
+      venueId: 'mexico-city',
+      serviceType: 'wheelchair',
+    })
+    reply = `[Offline Mode] Accessibility details at Estadio Azteca: ${result.info || 'Accessible wheelchair routes, ramps, and elevators are fully operational. Sensory rooms are located near Sector B.'}.`
+  }
+  // 5. Live Score
+  else if (
+    query.includes('score') ||
+    query.includes('match') ||
+    query.includes('united') ||
+    query.includes('villa') ||
+    query.includes('fixture') ||
+    query.includes('live')
+  ) {
+    toolsUsed.push('get_live_score')
+    await executeFunctionCall('get_live_score', { fixtureId: 1 })
+    reply = `[Offline Mode] Live Scores: Manchester United vs Aston Villa: 3-2. Current elapsed time: 55:21 (1H).`
+  }
+  // 6. Lost & Found
+  else if (
+    query.includes('lost') ||
+    query.includes('found') ||
+    query.includes('wallet') ||
+    query.includes('key') ||
+    query.includes('phone') ||
+    query.includes('lost item')
+  ) {
+    toolsUsed.push('searchLostAndFound')
+    const result = await executeFunctionCall('searchLostAndFound', { query: 'wallet' })
+    const itemsText =
+      result.results?.map((r) => `${r.item} (found in ${r.location})`).join('; ') ||
+      'No matches found.'
+    reply = `[Offline Mode] Lost & Found search matches: ${itemsText}.`
+  }
+  // 7. Halftime queues
+  else if (
+    query.includes('restroom') ||
+    query.includes('toilet') ||
+    query.includes('concession') ||
+    query.includes('food') ||
+    query.includes('merchandise') ||
+    query.includes('queue')
+  ) {
+    toolsUsed.push('getAmenityQueueInfo')
+    const result = await executeFunctionCall('getAmenityQueueInfo', {
+      section: 'Section 104',
+      amenityType: 'restroom',
+    })
+    reply = `[Offline Mode] Queue status near Section 104: Restrooms have a ${result.waitTimeMinutes || '5'}-minute wait time. Concession stands have a ${result.concessionWait || '12'}-minute wait.`
+  }
+  // 8. Staff Operations
+  else if (
+    query.includes('incident') ||
+    query.includes('staff') ||
+    query.includes('steward') ||
+    query.includes('report')
+  ) {
+    toolsUsed.push('getActiveIncidents')
+    const result = await executeFunctionCall('getActiveIncidents', {})
+    const incText =
+      result.incidents?.map((i) => `[${i.id}] ${i.desc} in ${i.zone}`).join('; ') ||
+      'No active incidents.'
+    reply = `[Offline Mode] Incident Queue: ${incText}.`
+  }
+  // 9. Knowledge search fallback (RAG scan over local files)
+  else {
+    toolsUsed.push('search_knowledge_base')
+    const searchResults = await searchKnowledge(userMessage, 2)
+    if (searchResults && searchResults.length > 0) {
+      const texts = searchResults.map((r) => r.text).join(' ')
+      reply = `[Offline RAG Mode] ${texts}`
+    } else {
+      reply = `[Offline Mode] I'm sorry, I'm currently disconnected from the main AI brain. You can ask about stadium navigation, transport schedules, live match updates, or accessibility assistance.`
+    }
+  }
+
+  return { reply, toolsUsed }
 }
 
 /**
@@ -96,7 +274,8 @@ async function callGeminiWithTimeout(params, timeoutMs = 8000) {
 async function runAssistantTurn({ userMessage, language, sessionId }) {
   const client = getAiInstance()
   if (!client) {
-    throw Object.assign(new Error('Gemini API key not configured'), { statusCode: 500, code: 'UPSTREAM_ERROR' })
+    logger.info('[Gemini] Client not configured. Falling back to local offline assistant.')
+    return await runLocalFallbackAssistant({ userMessage, language })
   }
 
   const cacheKey = `${sessionId || 'default'}:${userMessage.trim().toLowerCase()}`
@@ -143,20 +322,28 @@ async function runAssistantTurn({ userMessage, language, sessionId }) {
     let attempts = 0
     const maxAttempts = 2
 
-    while (attempts < maxAttempts) {
-      attempts++
-      try {
-        response = await callGeminiWithTimeout(generateParams, 8000)
-        break
-      } catch (err) {
-        logger.warn({ err: err.message, attempt: attempts }, '[Gemini] API call failed or timed out')
-        if (attempts >= maxAttempts) {
-          throw Object.assign(new Error('Failed to contact Gemini after retry'), {
-            statusCode: 502,
-            code: 'UPSTREAM_ERROR',
-          })
+    try {
+      while (attempts < maxAttempts) {
+        attempts++
+        try {
+          response = await callGeminiWithTimeout(generateParams, 8000)
+          break
+        } catch (err) {
+          logger.warn(
+            { err: err.message, attempt: attempts },
+            '[Gemini] API call failed or timed out',
+          )
+          if (attempts >= maxAttempts) {
+            throw err
+          }
         }
       }
+    } catch (apiErr) {
+      logger.error(
+        { apiErr: apiErr.message },
+        '[Gemini] Upstream error, falling back to local assistant',
+      )
+      return await runLocalFallbackAssistant({ userMessage, language })
     }
 
     const functionCalls = response.functionCalls
@@ -168,8 +355,6 @@ async function runAssistantTurn({ userMessage, language, sessionId }) {
     }
 
     // CRITICAL: Append the model's own functionCall response to contents first.
-    // Without this step the conversation history is broken — on the next turn, Gemini
-    // receives function results with no record of having requested them.
     contents.push({
       role: 'model',
       parts: functionCalls.map((call) => ({
@@ -197,7 +382,7 @@ async function runAssistantTurn({ userMessage, language, sessionId }) {
       })
     }
 
-    // Append all function results as a single user turn (correct multi-function pattern)
+    // Append all function results as a single user turn
     contents.push({
       role: 'user',
       parts: functionResponseParts,

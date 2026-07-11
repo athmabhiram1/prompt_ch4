@@ -12,13 +12,15 @@ router.get('/', (req, res) => {
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
     'Cache-Control': 'no-cache',
-    'Connection': 'keep-alive',
+    Connection: 'keep-alive',
   })
 
   logger.info('[SSE] Client connected')
 
   // Send initial handshake event
-  res.write(`data: ${JSON.stringify({ type: 'handshake', message: 'Connected to Smart Stadium SSE Stream', timestamp: new Date().toISOString() })}\n\n`)
+  res.write(
+    `data: ${JSON.stringify({ type: 'handshake', message: 'Connected to Smart Stadium SSE Stream', timestamp: new Date().toISOString() })}\n\n`,
+  )
 
   const onUpdate = (eventPayload) => {
     if (eventPayload.type) {

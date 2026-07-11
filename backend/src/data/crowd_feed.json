@@ -5,19 +5,50 @@
       "overallDensity": "medium",
       "totalAttendance": 32000,
       "gates": [
-        { "id": "toronto-gate-a", "baseDensity": 0.4, "waitTimeMinPer100": 3, "peopleInQueue": 120 },
-        { "id": "toronto-gate-b", "baseDensity": 0.3, "waitTimeMinPer100": 2.5, "peopleInQueue": 80 },
+        {
+          "id": "toronto-gate-a",
+          "baseDensity": 0.4,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 120
+        },
+        {
+          "id": "toronto-gate-b",
+          "baseDensity": 0.3,
+          "waitTimeMinPer100": 2.5,
+          "peopleInQueue": 80
+        },
         { "id": "toronto-gate-c", "baseDensity": 0.1, "waitTimeMinPer100": 2, "peopleInQueue": 15 },
-        { "id": "toronto-gate-d", "baseDensity": 0.0, "waitTimeMinPer100": 0, "peopleInQueue": 0, "status": "closed" }
+        {
+          "id": "toronto-gate-d",
+          "baseDensity": 0.0,
+          "waitTimeMinPer100": 0,
+          "peopleInQueue": 0,
+          "status": "closed"
+        }
       ]
     },
     "vancouver": {
       "overallDensity": "low",
       "totalAttendance": 15000,
       "gates": [
-        { "id": "vancouver-gate-a", "baseDensity": 0.2, "waitTimeMinPer100": 3, "peopleInQueue": 40 },
-        { "id": "vancouver-gate-b", "baseDensity": 0.15, "waitTimeMinPer100": 3, "peopleInQueue": 30 },
-        { "id": "vancouver-gate-c", "baseDensity": 0.05, "waitTimeMinPer100": 2, "peopleInQueue": 5 }
+        {
+          "id": "vancouver-gate-a",
+          "baseDensity": 0.2,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 40
+        },
+        {
+          "id": "vancouver-gate-b",
+          "baseDensity": 0.15,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 30
+        },
+        {
+          "id": "vancouver-gate-c",
+          "baseDensity": 0.05,
+          "waitTimeMinPer100": 2,
+          "peopleInQueue": 5
+        }
       ]
     },
     "mexico-city": {
@@ -25,7 +56,12 @@
       "totalAttendance": 78000,
       "gates": [
         { "id": "mexico-gate-a", "baseDensity": 0.7, "waitTimeMinPer100": 4, "peopleInQueue": 450 },
-        { "id": "mexico-gate-b", "baseDensity": 0.6, "waitTimeMinPer100": 3.5, "peopleInQueue": 380 },
+        {
+          "id": "mexico-gate-b",
+          "baseDensity": 0.6,
+          "waitTimeMinPer100": 3.5,
+          "peopleInQueue": 380
+        },
         { "id": "mexico-gate-c", "baseDensity": 0.2, "waitTimeMinPer100": 1.5, "peopleInQueue": 40 }
       ]
     },
@@ -33,24 +69,54 @@
       "overallDensity": "medium",
       "totalAttendance": 35000,
       "gates": [
-        { "id": "monterrey-gate-a", "baseDensity": 0.45, "waitTimeMinPer100": 3, "peopleInQueue": 150 },
-        { "id": "monterrey-gate-b", "baseDensity": 0.35, "waitTimeMinPer100": 3, "peopleInQueue": 100 }
+        {
+          "id": "monterrey-gate-a",
+          "baseDensity": 0.45,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 150
+        },
+        {
+          "id": "monterrey-gate-b",
+          "baseDensity": 0.35,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 100
+        }
       ]
     },
     "guadalajara": {
       "overallDensity": "medium",
       "totalAttendance": 30000,
       "gates": [
-        { "id": "guadalajara-gate-a", "baseDensity": 0.4, "waitTimeMinPer100": 3, "peopleInQueue": 130 },
-        { "id": "guadalajara-gate-b", "baseDensity": 0.3, "waitTimeMinPer100": 3, "peopleInQueue": 90 }
+        {
+          "id": "guadalajara-gate-a",
+          "baseDensity": 0.4,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 130
+        },
+        {
+          "id": "guadalajara-gate-b",
+          "baseDensity": 0.3,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 90
+        }
       ]
     },
     "new-york-nj": {
       "overallDensity": "high",
       "totalAttendance": 68000,
       "gates": [
-        { "id": "nynj-gate-a", "baseDensity": 0.65, "waitTimeMinPer100": 3.5, "peopleInQueue": 390 },
-        { "id": "nynj-gate-b", "baseDensity": 0.55, "waitTimeMinPer100": 3.5, "peopleInQueue": 280 },
+        {
+          "id": "nynj-gate-a",
+          "baseDensity": 0.65,
+          "waitTimeMinPer100": 3.5,
+          "peopleInQueue": 390
+        },
+        {
+          "id": "nynj-gate-b",
+          "baseDensity": 0.55,
+          "waitTimeMinPer100": 3.5,
+          "peopleInQueue": 280
+        },
         { "id": "nynj-gate-c", "baseDensity": 0.2, "waitTimeMinPer100": 2, "peopleInQueue": 50 }
       ]
     },
@@ -67,7 +133,12 @@
       "overallDensity": "medium",
       "totalAttendance": 52000,
       "gates": [
-        { "id": "dallas-gate-a", "baseDensity": 0.48, "waitTimeMinPer100": 3, "peopleInQueue": 190 },
+        {
+          "id": "dallas-gate-a",
+          "baseDensity": 0.48,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 190
+        },
         { "id": "dallas-gate-b", "baseDensity": 0.42, "waitTimeMinPer100": 3, "peopleInQueue": 160 }
       ]
     },
@@ -82,7 +153,12 @@
       "overallDensity": "medium",
       "totalAttendance": 42000,
       "gates": [
-        { "id": "atlanta-gate-a", "baseDensity": 0.45, "waitTimeMinPer100": 3, "peopleInQueue": 140 }
+        {
+          "id": "atlanta-gate-a",
+          "baseDensity": 0.45,
+          "waitTimeMinPer100": 3,
+          "peopleInQueue": 140
+        }
       ]
     },
     "san-francisco": {

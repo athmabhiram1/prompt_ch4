@@ -7,11 +7,16 @@ const DATA_DIR = join(__dirname, '..', '..', 'data')
 
 const accessibilityTool = {
   name: 'getAccessibilityInfo',
-  description: 'Get information about wheelchair-accessible routes, sensory-friendly zones, and assistive services for a specific stadium venue.',
+  description:
+    'Get information about wheelchair-accessible routes, sensory-friendly zones, and assistive services for a specific stadium venue.',
   parameters: {
     type: 'object',
     properties: {
-      venueId: { type: 'string', description: 'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
+      venueId: {
+        type: 'string',
+        description:
+          'The ID of the venue (e.g. toronto, vancouver, mexico-city, new-york-nj, los-angeles)',
+      },
       category: {
         type: 'string',
         enum: ['wheelchair_route', 'sensory_zone', 'assistive_service'],
@@ -25,7 +30,7 @@ const accessibilityTool = {
 /**
  * Handles accessibility lookup.
  * Combines gates.json (accessible gates/routes) and accessibility_pois.json.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function accessibilityHandler(args) {

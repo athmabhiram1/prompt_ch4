@@ -4,12 +4,12 @@ import { transportTool, transportHandler } from './transport.js'
 import { accessibilityTool, accessibilityHandler } from './accessibility.js'
 import { translateTool, translateHandler } from './translate.js'
 import { knowledgeSearchTool, knowledgeSearchHandler } from './knowledgeSearch.js'
-import { 
-  staffOpsTools, 
-  getVenueStatusHandler, 
+import {
+  staffOpsTools,
+  getVenueStatusHandler,
   reportIncidentHandler,
   getActiveIncidentsHandler,
-  assignStaffToIncidentHandler
+  assignStaffToIncidentHandler,
 } from './staffOps.js'
 import { liveScoresTool, liveScoresHandler } from './liveScores.js'
 import { ecoTransitTool, ecoTransitHandler } from './sustainability.js'
@@ -31,7 +31,7 @@ const functionHandlers = {
   getEcoTransitInfo: ecoTransitHandler,
   getAmenityQueueInfo: halftimeQueueHandler,
   logLostItem: logLostItemHandler,
-  searchLostAndFound: searchLostAndFoundHandler
+  searchLostAndFound: searchLostAndFoundHandler,
 }
 
 function getToolDeclarations() {

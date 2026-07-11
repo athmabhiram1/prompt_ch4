@@ -1,4 +1,3 @@
-import React from 'react'
 import SplitFlapTile from './SplitFlapTile.jsx'
 import './SplitFlapBoard.css'
 
@@ -23,12 +22,12 @@ export default function SplitFlapBoard({ text = '', minLength = 16 }) {
     <div className="split-flap-board-container">
       {/* Visually hidden but accessible screen reader description */}
       <span className="sr-only">{screenReaderText}</span>
-      
+
       <div className="split-flap-board-row" aria-hidden="true">
         {characters.map((char, index) => (
-          <SplitFlapTile 
-            key={`${index}-${char}`} 
-            targetChar={char} 
+          <SplitFlapTile
+            key={`${index}-${char}`}
+            targetChar={char}
             delay={index * 60} // 60ms delay increment per tile (cascade effect)
           />
         ))}

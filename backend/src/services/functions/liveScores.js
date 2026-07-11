@@ -10,7 +10,8 @@ const liveScoresTool = {
     properties: {
       team_or_match: {
         type: 'string',
-        description: 'Optional: Team name to filter by (e.g. USA, Mexico, England) or "all" to get all matches.',
+        description:
+          'Optional: Team name to filter by (e.g. USA, Mexico, England) or "all" to get all matches.',
       },
     },
   },
@@ -28,7 +29,7 @@ async function liveScoresHandler(args) {
 
   try {
     const { fixtures } = await getLiveScores()
-    
+
     if (fixtures.length === 0) {
       return { message: 'No World Cup matches scheduled or in progress today.' }
     }
@@ -50,7 +51,7 @@ async function liveScoresHandler(args) {
     const matched = fixtures.filter(
       (f) =>
         f.teams.home.name.toLowerCase().includes(filter) ||
-        f.teams.away.name.toLowerCase().includes(filter)
+        f.teams.away.name.toLowerCase().includes(filter),
     )
 
     if (matched.length === 0) {

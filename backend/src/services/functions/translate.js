@@ -38,7 +38,10 @@ const translateTool = {
  */
 async function translateHandler(args) {
   if (!ai) {
-    return { translation: args.text, note: 'Translation service not available (API key not configured)' }
+    return {
+      translation: args.text,
+      note: 'Translation service not available (API key not configured)',
+    }
   }
   try {
     const response = await ai.models.generateContent({

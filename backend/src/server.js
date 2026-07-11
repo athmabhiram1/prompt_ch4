@@ -13,4 +13,3 @@ app.listen(PORT, () => {
   startEventSimulation(10000)
   startLiveScorePoll()
 })
-

@@ -8,7 +8,7 @@ const DATA_DIR = join(__dirname, '..', '..', 'data')
 /**
  * Gets the simulated kickoff time adjusted to today's date.
  * This ensures the simulation is always running relative to a match today.
- * @param {string} baseKickoffStr 
+ * @param {string} baseKickoffStr
  * @returns {Date}
  */
 export function getSimulatedKickoff(baseKickoffStr) {
@@ -22,7 +22,7 @@ export function getSimulatedKickoff(baseKickoffStr) {
 /**
  * Calculates the crowd multiplier based on minutes to kickoff.
  * Models pre-match influx, match in progress, halftime, and egress.
- * @param {number} minutesToKickoff 
+ * @param {number} minutesToKickoff
  * @returns {number}
  */
 export function getMultiplier(minutesToKickoff) {
@@ -75,8 +75,8 @@ export function getMultiplier(minutesToKickoff) {
 
 /**
  * Gets the simulated crowd state for a given venue at a specific time.
- * @param {string} venueId 
- * @param {Date} [time] 
+ * @param {string} venueId
+ * @param {Date} [time]
  * @returns {Promise<object>}
  */
 export async function getVenueCrowdState(venueId, time = new Date()) {
@@ -98,7 +98,7 @@ export async function getVenueCrowdState(venueId, time = new Date()) {
         density: 'low',
         waitTime: '0 min',
         peopleInQueue: 0,
-        status: 'closed'
+        status: 'closed',
       }
     }
 
@@ -115,7 +115,7 @@ export async function getVenueCrowdState(venueId, time = new Date()) {
       density,
       waitTime: `${waitTimeMin} min`,
       peopleInQueue,
-      status: 'open'
+      status: 'open',
     }
   })
 
@@ -131,6 +131,8 @@ export async function getVenueCrowdState(venueId, time = new Date()) {
     minutesToKickoff: Math.round(minutesToKickoff),
     gates: simulatedGates,
     overallDensity,
-    totalAttendance: Math.round(venueFeed.totalAttendance * Math.min(1.2, Math.max(0.1, multiplier)))
+    totalAttendance: Math.round(
+      venueFeed.totalAttendance * Math.min(1.2, Math.max(0.1, multiplier)),
+    ),
   }
 }

@@ -17,6 +17,10 @@ const mockTransportDelays = {
   'los-angeles': 'normal',
 }
 
+/**
+ * Randomly updates transport delay statuses for active venues.
+ * Called on each SSE tick to simulate changing conditions.
+ */
 function updateTransportDelays() {
   const statuses = ['normal', 'minor delays', 'crowded', 'congested']
   for (const venue of ACTIVE_VENUES) {
@@ -30,7 +34,7 @@ function updateTransportDelays() {
 /**
  * Starts the background crowd and transport simulation ticking.
  * Emits updates via the event bus.
- * @param {number} [intervalMs] 
+ * @param {number} [intervalMs]
  */
 export function startEventSimulation(intervalMs = 10000) {
   if (simulationInterval) return
@@ -40,7 +44,7 @@ export function startEventSimulation(intervalMs = 10000) {
   simulationInterval = setInterval(async () => {
     try {
       updateTransportDelays()
-      
+
       const updates = []
       for (const venueId of ACTIVE_VENUES) {
         const crowdState = await getVenueCrowdState(venueId, new Date())
@@ -50,7 +54,11 @@ export function startEventSimulation(intervalMs = 10000) {
           overallDensity: crowdState.overallDensity,
           totalAttendance: crowdState.totalAttendance,
           transportDelayStatus: mockTransportDelays[venueId],
-          gates: crowdState.gates.map((g) => ({ id: g.id, density: g.density, waitTime: g.waitTime })),
+          gates: crowdState.gates.map((g) => ({
+            id: g.id,
+            density: g.density,
+            waitTime: g.waitTime,
+          })),
         })
       }
 

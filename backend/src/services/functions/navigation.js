@@ -7,12 +7,21 @@ const DATA_DIR = join(__dirname, '..', '..', 'data')
 
 const navigationTool = {
   name: 'getNavigation',
-  description: 'Get navigation directions inside a stadium venue to sections, seating zones, gates, or parking lots.',
+  description:
+    'Get navigation directions inside a stadium venue to sections, seating zones, gates, or parking lots.',
   parameters: {
     type: 'object',
     properties: {
-      venueId: { type: 'string', description: 'The ID of the venue (e.g., toronto, vancouver, mexico-city, new-york-nj, los-angeles)' },
-      destination: { type: 'string', description: 'The seat/section, gate, or parking zone you want to go to (e.g. Section 101, Gate A, North Parking (P1))' },
+      venueId: {
+        type: 'string',
+        description:
+          'The ID of the venue (e.g., toronto, vancouver, mexico-city, new-york-nj, los-angeles)',
+      },
+      destination: {
+        type: 'string',
+        description:
+          'The seat/section, gate, or parking zone you want to go to (e.g. Section 101, Gate A, North Parking (P1))',
+      },
       from: { type: 'string', description: 'Optional starting point (e.g. North Parking (P1))' },
     },
     required: ['venueId', 'destination'],
@@ -22,7 +31,7 @@ const navigationTool = {
 /**
  * Handles navigation routing inside the stadium.
  * Uses gates.json for fictional indoor layouts and routes.
- * @param {object} args 
+ * @param {object} args
  * @returns {Promise<object>}
  */
 async function navigationHandler(args) {
@@ -44,8 +53,12 @@ async function navigationHandler(args) {
 
     // Try to find matching route in layout.accessibleRoutes
     let matchedRoute = layout.accessibleRoutes?.find((r) => {
-      const fromMatch = !cleanFrom || r.from.toLowerCase().includes(cleanFrom) || cleanFrom.includes(r.from.toLowerCase())
-      const toMatch = r.to.toLowerCase().includes(cleanDest) || cleanDest.includes(r.to.toLowerCase())
+      const fromMatch =
+        !cleanFrom ||
+        r.from.toLowerCase().includes(cleanFrom) ||
+        cleanFrom.includes(r.from.toLowerCase())
+      const toMatch =
+        r.to.toLowerCase().includes(cleanDest) || cleanDest.includes(r.to.toLowerCase())
       return fromMatch && toMatch
     })
 
@@ -62,7 +75,9 @@ async function navigationHandler(args) {
 
     // Fallback: If destination is a section, let's find which gate services it
     let associatedGate = layout.gates?.find((g) =>
-      g.zones.some((z) => cleanDest.includes(z.toLowerCase()) || z.toLowerCase().includes(cleanDest))
+      g.zones.some(
+        (z) => cleanDest.includes(z.toLowerCase()) || z.toLowerCase().includes(cleanDest),
+      ),
     )
 
     if (associatedGate) {
