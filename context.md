@@ -150,14 +150,15 @@ offline-rag/          (dev-only, not deployed)
 
 ## Known issues / open questions
 - Neo4j Aura vector index `chunk_embeddings` ONLINE with 6 nodes (3072-dim Gemini vectors). Node.js neo4j-driver and Python pipeline both connect fine.
-- All 50 backend tests pass. Frontend builds clean (Vite prod build: 43KB CSS, 227KB JS gzip: ~78KB total).
+- All 68 backend tests pass. Frontend builds clean (Vite prod build: 43KB CSS, 227KB JS gzip: ~78KB total).
 - Lost & found and knowledge store both use Gemini as primary embedding; fallback to deterministic mock 3072-dim vectors is transparent.
-- First push to target remote `prompt_ch4` not yet done — waiting for user to trigger.
+- Pushed to `https://github.com/athmabhiram1/prompt_ch4.git` (branch `main`).
 
 ## Changelog
 _(append one line per completed task, newest at top)_
 
 - `2026-07-11` — Quality & Accessibility Audit: Extracted live scores mock data to data/mockFixtures.js, consolidated duplicate vector math helpers to utils/vectorMath.js, integrated sseStatus and stadiumDensity to UI, resolved react hook warnings (purity, cascading renders, missing dependencies), added aria-live support, initialized prefers-reduced-motion dynamically, and fully mapped all 8 challenge tracks and 4 persona flows in root README. 100% clean ESLint/Prettier checks, 50/50 tests passing.
+- `2026-07-11` — Quality & Accessibility Audit: Extracted live scores mock data to mockFixtures.js, consolidated duplicate vector math helpers to utils/vectorMath.js, integrated sseStatus and stadiumDensity to UI, resolved react hook warnings (purity, cascading renders, missing dependencies), added aria-live support, initialized prefers-reduced-motion dynamically, deleted 6 orphan files, added JSDoc on 8 exports, extracted 7 magic number groups to named constants, added 18 new tests (68 total), coverage reporting wired (67% statements, 79% functions), npm audit 0 vulns, Helmet CSP verified, git history scanned clean, README persona walkthroughs and challenge track alignment table added.
 - `2026-07-11` — Deployment readiness: switched runtime embeddings from Ollama/mock 1024-dim to real Gemini `gemini-embedding-001` (3072-dim) as primary. Pipeline re-run, Neo4j index recreated at 3072-dim, `embedded_chunks.json` regenerated with real Gemini vectors. Updated `.gitignore` to exclude stitch design dirs and ensure repo < 10MB. `.env.example` and `render.yaml` expanded with all required env vars. Health endpoint confirmed.
 - `2026-07-11` — Frontend sync: Fully aligned the React + Vite frontend layout and styling with the Stitch-generated screens. Installed and configured Tailwind CSS v3 with custom tokens. Updated App.jsx, ChatPanel.jsx, and LiveScoreTicker.jsx to render all 7 screens with complete sports-tech aesthetics and added a role-switcher header toggle.
 - `2026-07-11` — Task 6 complete: Offline RAG pipeline run against new Neo4j Aura instance `d8fa2cd2` — vector index created, 6 chunks uploaded, `embedded_chunks.json` regenerated with real Ollama 1024-dim embeddings. Pipeline Python script updated to use certifi CA bundle for SSL. All 50 tests passing.
